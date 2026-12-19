@@ -21,8 +21,6 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 .icon{width:24px;height:24px;flex:0 0 auto}
 .icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-/* ===== خلفية متحركة ===== */
 .bg-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.38;mix-blend-mode:screen}
 .orb1{width:520px;height:520px;top:-12%;inset-inline-start:-8%;background:radial-gradient(circle at 35% 35%,var(--acc1),transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
@@ -32,8 +30,6 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 @keyframes drift2{to{transform:translate(-110px,-60px) scale(1.1)}}
 @keyframes drift3{to{transform:translate(-70px,90px) scale(.9)}}
 @media (prefers-reduced-motion:reduce){.orb,.hero::after{animation:none!important}}
-
-/* ===== Splash ===== */
 .splash{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(4,7,13,.9);transition:opacity .55s}
 .splash.hide{opacity:0;pointer-events:none}
 .splash-card{display:grid;place-items:center;gap:14px;text-align:center}
@@ -43,11 +39,9 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .splash-sub{color:var(--muted);font-weight:700}
 .spinner{width:48px;height:48px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--acc1);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* ===== Login ===== */
 .login{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:16px;background:rgba(4,7,13,.72);backdrop-filter:blur(6px);transition:opacity .45s}
 .login.hide{opacity:0;pointer-events:none}
-.login-card{width:min(470px,94vw);max-height:92vh;overflow:auto;padding:28px 24px;border-radius:30px;border:1px solid var(--line);background:rgba(10,15,26,.82);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:grid;gap:13px}
+.login-card{width:min(470px,94vw);max-height:92vh;overflow:auto;padding:26px 22px;border-radius:30px;border:1px solid var(--line);background:rgba(10,15,26,.82);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:grid;gap:12px}
 .login-card.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .login-brand{display:flex;align-items:center;justify-content:center;gap:12px}
@@ -59,15 +53,16 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px}
 .tab{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:11px 6px;border-radius:12px;cursor:pointer;transition:.2s}
 .tab.active{background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--ink);font-weight:900}
-.fields{display:grid;gap:12px}
+.fields{display:grid;gap:11px}
 .field{display:grid;gap:7px}
 .field>span{font-size:13px;color:var(--muted);font-weight:800}
-.field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);font-size:15px}
+.field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--text);font-size:15px}
 .field input:focus{outline:none;border-color:var(--acc1);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc1) 18%,transparent)}
 .field input[type=url]{direction:ltr;text-align:left}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-inline-end:92px}
 .eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--acc1);font-size:12px;font-weight:900;cursor:pointer;padding:6px}
+.proxy-row{display:flex;gap:8px;flex-wrap:wrap}
 .remember{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
 .remember input{display:none}
 .remember .box{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center}
@@ -79,15 +74,11 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:800}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 .login-hint{font-size:12px;color:var(--muted);text-align:center;font-weight:700}
-
-/* ===== أزرار ===== */
 .btn{border:0;border-radius:18px;padding:14px 24px;font-size:18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:10px;justify-content:center;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
 .btn.primary{background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--ink);box-shadow:0 16px 35px color-mix(in srgb,var(--acc1) 25%,transparent)}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
-.btn.small{padding:10px 15px;font-size:15px;border-radius:14px}
+.btn.small{padding:10px 15px;font-size:14px;border-radius:14px}
 .btn.full{width:100%}
-
-/* ===== الهيكل ===== */
 .app{position:relative;z-index:1;display:grid;grid-template-columns:280px 1fr;height:100vh}
 .sidebar{display:flex;flex-direction:column;padding:22px 14px;background:rgba(8,12,22,.55);backdrop-filter:blur(10px);border-inline-end:1px solid var(--line);overflow:auto}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-inline:6px}
@@ -106,8 +97,6 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .icon-btn,.lang-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:900;font-size:13px;cursor:pointer}
 .icon-btn{width:41px;height:41px;padding:0;color:var(--muted)}
 .avatar{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--acc1),var(--acc2))}
-
-/* ===== Hero ===== */
 .hero{position:relative;min-height:390px;border-radius:34px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:36px;margin-bottom:26px;background:linear-gradient(120deg,rgba(8,13,24,.92),rgba(15,22,40,.88) 45%,color-mix(in srgb,var(--acc2) 22%,transparent)),#0a0f1c;animation:fadeUp .55s ease backwards}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 48%,transparent 62%);background-size:220% 100%;animation:sheen 6s linear infinite;pointer-events:none}
 @keyframes sheen{from{background-position:180% 0}to{background-position:-80% 0}}
@@ -118,8 +107,6 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .hero p{color:#cbd5e1;font-size:19px;line-height:1.75;font-weight:600}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;font-weight:800}
-
-/* ===== صفوف وشبكات ===== */
 .row{margin-bottom:26px;animation:fadeUp .55s ease backwards}
 .row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .row-head h2{font-size:24px;font-weight:900;padding-inline-start:11px;border-inline-start:4px solid var(--acc1);border-radius:4px}
@@ -174,8 +161,6 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .swatch.active{border-color:#fff}
 .sw-aurora{background:linear-gradient(135deg,#22d3ee,#818cf8)}.sw-gold{background:linear-gradient(135deg,#e8b04b,#f59e0b)}
 .sw-emerald{background:linear-gradient(135deg,#34d399,#0ea5e9)}.sw-sunset{background:linear-gradient(135deg,#fb7185,#f59e0b)}
-
-/* ===== المشغل ===== */
 .player{position:fixed;inset:0;z-index:1000;background:#000;display:grid;grid-template-rows:1fr auto}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .p-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px;background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent)}
@@ -192,29 +177,21 @@ button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .p-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .p-controls .group{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .time{color:#cbd5e1;font-weight:900;font-size:14px}
-
-/* ===== مودال الحلقات ===== */
 .modal{position:fixed;inset:0;z-index:1100;background:rgba(3,6,11,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}
 .modal-card{width:min(680px,94vw);max-height:82vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:grid;gap:12px}
 .modal-card h3{font-size:22px;font-weight:900}
 .ep-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;cursor:pointer}
 .ep-btn:hover,.ep-btn:focus{border-color:var(--acc1)}
-
-/* ===== تنقل سفلي + توست ===== */
 .bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:60;display:none;background:rgba(6,10,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
 .bottom-nav .nav-item{flex:1;flex-direction:column;gap:3px;font-size:10px;padding:7px 2px;border-radius:14px;justify-content:center}
 .bottom-nav .icon{width:21px;height:21px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,14px);z-index:1300;background:rgba(13,20,36,.96);border:1px solid color-mix(in srgb,var(--acc1) 40%,transparent);padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* ===== تركيز التلفزيون ===== */
 .focusable{transition:transform .18s,box-shadow .18s,border-color .18s,background .18s,color .18s}
 .focusable:focus,.focusable:focus-visible{outline:2px solid var(--acc1);outline-offset:2px;position:relative;z-index:6;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc1) 22%,transparent),0 22px 55px rgba(0,0,0,.5)}
 .card.focusable:focus,.channel.focusable:focus{transform:translateY(-5px) scale(1.03)}
 .hero.focusable:focus{transform:scale(1.006)}
 input.focusable:focus{transform:none}
-
-/* ===== استجابة ===== */
 @media (max-width:1199px){
  .app{grid-template-columns:88px 1fr}
  .brand-text,.nav-item .label,.side-foot .label{display:none}
@@ -245,9 +222,7 @@ input.focusable:focus{transform:none}
 </style>
 </head>
 <body>
-
 <div class="bg-fx"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
-
 <div class="splash" id="splash"><div class="splash-card">
   <div class="splash-logo">S</div>
   <div class="splash-title">Stream<span>ora</span></div>
@@ -273,6 +248,12 @@ input.focusable:focus{transform:none}
     <label class="field"><span data-i18n="field_url"></span><input class="focusable" id="m3uInput" type="url" data-i18n-ph="ph_url"/></label>
     <label class="field"><span data-i18n="field_name"></span><input class="focusable" id="plistName" type="text" data-i18n-ph="ph_name"/></label>
   </div>
+  <label class="field"><span data-i18n="field_proxy"></span><input class="focusable" id="proxyInput" type="url" data-i18n-ph="ph_proxy"/></label>
+  <div class="proxy-row">
+    <button type="button" class="btn ghost small focusable" id="pubProxyBtn" data-i18n="btn_pub"></button>
+    <button type="button" class="btn ghost small focusable" id="clearProxyBtn" data-i18n="btn_proxy_clear"></button>
+  </div>
+  <p class="login-hint" data-i18n="k_proxy_hint"></p>
   <label class="remember"><input type="checkbox" id="rememberChk" checked/><span class="box"></span><span data-i18n="remember"></span></label>
   <div class="login-err" id="loginErr"></div>
   <button type="submit" class="btn primary full focusable" id="loginBtn"><span class="spinner" id="loginSpin" style="display:none;width:18px;height:18px;border-width:2px"></span><span data-i18n="btn_login"></span></button>
@@ -296,7 +277,6 @@ input.focusable:focus{transform:none}
   </nav>
   <div class="side-foot"><button type="button" class="btn ghost full focusable logout-btn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="label" data-i18n="logout"></span></button></div>
  </aside>
-
  <main class="main">
   <header class="topbar">
    <div class="page-title" id="pageTitle"></div>
@@ -309,7 +289,6 @@ input.focusable:focus{transform:none}
     <div class="avatar" id="avatar">S</div>
    </div>
   </header>
-
   <section class="view" id="view-home">
    <section class="hero focusable" tabindex="0" id="heroBox">
     <div class="hero-content">
@@ -328,7 +307,6 @@ input.focusable:focus{transform:none}
    <section class="row"><div class="row-head"><h2 data-i18n="row_movies"></h2></div><div class="cards" id="homeMovies"></div></section>
    <section class="row"><div class="row-head"><h2 data-i18n="row_series"></h2></div><div class="cards" id="homeSeries"></div></section>
   </section>
-
   <section class="view" id="view-live" hidden><div class="live-wrap"><div class="cat-list" id="liveCats"></div><div class="channel-list" id="liveList"></div></div></section>
   <section class="view" id="view-movies" hidden><div class="chips" id="movieChips"></div><div class="grid" id="movieGrid"></div></section>
   <section class="view" id="view-series" hidden><div class="chips" id="seriesChips"></div><div class="grid" id="seriesGrid"></div></section>
@@ -378,7 +356,6 @@ input.focusable:focus{transform:none}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============ الترجمة ============ */
 const I18N={
 ar:{tagline:"شاشتك بلا حدود",lang_btn:"EN",nav_home:"الرئيسية",nav_live:"مباشر",nav_movies:"أفلام",nav_series:"مسلسلات",nav_favs:"المفضلة",nav_search:"بحث",nav_settings:"الإعدادات",
 hero_badge:"مميز الآن",hero_desc:"مشغل IPTV احترافي يقرأ اشتراكك الحقيقي (Xtream / M3U) ويعرض قنواتك وأفلامك ومسلسلاتك بواجهة سينمائية متحركة تناسب التلفزيون والموبايل.",
@@ -387,16 +364,20 @@ row_continue:"استكمل المشاهدة",row_live:"قنوات مباشرة",
 login_title:"تسجيل الدخول",login_sub:"أدخل بيانات اشتراكك لجلب محتواك الحقيقي",tab_xtream:"حساب Xtream",tab_m3u:"رابط M3U",
 field_server:"رابط السيرفر",field_user:"اسم المستخدم",field_pass:"كلمة المرور",field_url:"رابط القائمة M3U",field_name:"اسم القائمة (اختياري)",
 ph_server:"http://host:8080",ph_user:"username",ph_pass:"••••••••",ph_url:"http://host/get.php?...",ph_name:"قائمتي",
+field_proxy:"رابط الوسيط Proxy (اختياري — مهم جدًا)",ph_proxy:"https://my-proxy.workers.dev",
+btn_pub:"بروكسي عام مجاني",btn_proxy_clear:"مسح البروكسي",
+k_proxy_hint:"لو ظهر خطأ اتصال: الصق رابط Worker الخاص بك هنا (الشرح داخل التطبيق)، أو جرّب البروكسي العام للجلب فقط.",
 remember:"تذكر بياناتي",show_pass:"إظهار",hide_pass:"إخفاء",btn_login:"دخول وجلب الاشتراك",or_text:"أو",btn_demo:"دخول تجريبي",
 login_hint:"بياناتك تُستخدم للاتصال بسيرفرك فقط وتُحفظ على جهازك.",
-err_fill:"أكمل الحقول المطلوبة أولًا.",k_conn_err:"تعذر الاتصال بالسيرفر. تحقق من الرابط والبيانات، أو أن السيرفر يمنع اتصال المتصفح (CORS).",k_auth_err:"السيرفر رفض بيانات الدخول.",
+err_fill:"أكمل الحقول المطلوبة أولًا.",k_conn_err:"تعذر الاتصال بالسيرفر. تحقق من الرابط والبيانات، أو فعّل البروكسي.",k_auth_err:"السيرفر رفض بيانات الدخول.",
+k_mixed_err:"صفحتك HTTPS وسيرفرك HTTP — المتصفح يمنع الاتصال المباشر. ضع رابط Worker في خانة البروكسي وسيشتغل كل شيء.",
 toast_welcome:"تم جلب اشتراكك بنجاح",toast_logout:"تم تسجيل الخروج",logout:"تسجيل الخروج",logout_player:"إغلاق",btn_close:"إغلاق",
 k_search_ph:"ابحث عن فيلم أو مسلسل أو قناة...",k_no_results:"لا توجد نتائج مطابقة",k_empty_favs:"لا توجد مفضلات بعد — اضغط ★ على أي عنصر",k_empty_cont:"لم تشاهد شيئًا بعد",
 k_all:"الكل",k_theme:"لون الواجهة",k_lang:"اللغة",k_clear:"مسح",k_clear_favs:"مسح المفضلة",k_clear_cont:"مسح سجل المشاهدة",
-k_about:"عن التطبيق",k_about_text:"Streamora v3.0 — مشغل IPTV احترافي (Xtream Codes / M3U) بخلفية متحركة ودعم تلفزيون وموبايل ولغتين. بياناتك على جهازك.",
-k_account:"حسابي",k_server:"السيرفر",k_user:"المستخدم",k_expiry:"تاريخ الانتهاء",k_loading:"جارِ جلب الاشتراك...",
-k_stream_err:"تعذر تشغيل البث. جرّب عنصرًا آخر أو تحقق من الاتصال.",k_demo_mode:"وضع تجريبي — لا يوجد بث حقيقي",k_ep_load:"جارِ تحميل الحلقات...",
-k_episode:"الحلقة ",k_fav_add:"أُضيف للمفضلة",k_fav_del:"أُزيل من المفضلة",k_cleared:"تم المسح",k_live_cat:"التصنيفات",
+k_about:"عن التطبيق",k_about_text:"Streamora v3.1 — مشغل IPTV احترافي (Xtream / M3U) مع دعم Proxy لتجاوز قيود المتصفح، وخلفية متحركة، وتلفزيون وموبايل ولغتين.",
+k_account:"حسابي",k_server:"السيرفر",k_user:"المستخدم",k_expiry:"تاريخ الانتهاء",
+k_stream_err:"تعذر تشغيل البث. مع البروكسي العام قد لا يعمل التشغيل — استخدم Worker الخاص بك.",k_demo_mode:"وضع تجريبي — لا يوجد بث حقيقي",k_ep_load:"جارِ تحميل الحلقات...",
+k_episode:"الحلقة ",k_fav_add:"أُضيف للمفضلة",k_fav_del:"أُزيل من المفضلة",k_cleared:"تم المسح",
 cat_general:"عامة",cat_sports:"رياضة",cat_news:"أخبار",cat_kids:"أطفال",cat_movies:"أفلام",cat_action:"أكشن",cat_scifi:"خيال علمي",cat_drama:"دراما",cat_adv:"مغامرات",cat_cinema:"سينما",
 ch1_name:"قناة الرئيسية",ch1_prog:"سهرة الليلة",ch2_name:"قناة الرياضة",ch2_prog:"مباراة الأسبوع",ch3_name:"قناة الأخبار",ch3_prog:"نشرة المساء",ch4_name:"قناة الأطفال",ch4_prog:"مغامرات كرتونية",ch5_name:"قناة السينما",ch5_prog:"فيلم السهرة",
 m1_title:"ظلال الليل",m1_sub:"أكشن • 2026",m2_title:"حافة الزمن",m2_sub:"خيال علمي • 2026",m3_title:"نبض المدينة",m3_sub:"دراما • 2025",m4_title:"عودة الضوء",m4_sub:"مغامرات • 2026",m5_title:"طريق النجوم",m5_sub:"سينما • 2026",
@@ -408,16 +389,20 @@ row_continue:"Continue Watching",row_live:"Live Channels",row_movies:"Movies",ro
 login_title:"Sign In",login_sub:"Enter your subscription to fetch your real content",tab_xtream:"Xtream Account",tab_m3u:"M3U Playlist",
 field_server:"Server URL",field_user:"Username",field_pass:"Password",field_url:"M3U Playlist URL",field_name:"Playlist Name (optional)",
 ph_server:"http://host:8080",ph_user:"username",ph_pass:"••••••••",ph_url:"http://host/get.php?...",ph_name:"My Playlist",
+field_proxy:"Proxy URL (optional — very important)",ph_proxy:"https://my-proxy.workers.dev",
+btn_pub:"Free public proxy",btn_proxy_clear:"Clear proxy",
+k_proxy_hint:"If you get connection errors: paste your own Worker URL here, or try the public proxy (fetch only).",
 remember:"Remember me",show_pass:"Show",hide_pass:"Hide",btn_login:"Sign In & Fetch",or_text:"OR",btn_demo:"Try Demo",
 login_hint:"Your credentials are used only to contact your server and stay on your device.",
-err_fill:"Please complete the required fields.",k_conn_err:"Cannot reach server. Check URL/credentials, or the server blocks browser connections (CORS).",k_auth_err:"Server rejected the credentials.",
+err_fill:"Please complete the required fields.",k_conn_err:"Cannot reach server. Check URL/credentials, or enable the proxy.",k_auth_err:"Server rejected the credentials.",
+k_mixed_err:"Page is HTTPS but your server is HTTP — browsers block direct calls. Put your Worker URL in the proxy field and everything will work.",
 toast_welcome:"Subscription fetched successfully",toast_logout:"Signed out",logout:"Sign Out",logout_player:"Close",btn_close:"Close",
 k_search_ph:"Search movies, series or channels...",k_no_results:"No matching results",k_empty_favs:"No favorites yet — tap ★ on any item",k_empty_cont:"Nothing watched yet",
 k_all:"All",k_theme:"Theme Color",k_lang:"Language",k_clear:"Clear",k_clear_favs:"Clear Favorites",k_clear_cont:"Clear Watch History",
-k_about:"About",k_about_text:"Streamora v3.0 — Professional IPTV player (Xtream Codes / M3U) with animated background, TV & mobile support, two languages. Your data stays on your device.",
-k_account:"My Account",k_server:"Server",k_user:"User",k_expiry:"Expiry Date",k_loading:"Fetching subscription...",
-k_stream_err:"Stream failed to play. Try another item or check connection.",k_demo_mode:"Demo mode — no real stream",k_ep_load:"Loading episodes...",
-k_episode:"Episode ",k_fav_add:"Added to favorites",k_fav_del:"Removed from favorites",k_cleared:"Cleared",k_live_cat:"Categories",
+k_about:"About",k_about_text:"Streamora v3.1 — Professional IPTV player (Xtream / M3U) with proxy support to bypass browser limits, animated background, TV & mobile, two languages.",
+k_account:"My Account",k_server:"Server",k_user:"User",k_expiry:"Expiry Date",
+k_stream_err:"Stream failed. Public proxy may not stream — use your own Worker.",k_demo_mode:"Demo mode — no real stream",k_ep_load:"Loading episodes...",
+k_episode:"Episode ",k_fav_add:"Added to favorites",k_fav_del:"Removed from favorites",k_cleared:"Cleared",
 cat_general:"General",cat_sports:"Sports",cat_news:"News",cat_kids:"Kids",cat_movies:"Movies",cat_action:"Action",cat_scifi:"Sci-Fi",cat_drama:"Drama",cat_adv:"Adventure",cat_cinema:"Cinema",
 ch1_name:"Main Channel",ch1_prog:"Night Show",ch2_name:"Sports Channel",ch2_prog:"Match of the Week",ch3_name:"News Channel",ch3_prog:"Evening News",ch4_name:"Kids Channel",ch4_prog:"Cartoon Adventures",ch5_name:"Cinema Channel",ch5_prog:"Movie Night",
 m1_title:"Night Shadows",m1_sub:"Action • 2026",m2_title:"Edge of Time",m2_sub:"Sci-Fi • 2026",m3_title:"City Pulse",m3_sub:"Drama • 2025",m4_title:"Return of Light",m4_sub:"Adventure • 2026",m5_title:"Star Path",m5_sub:"Cinema • 2026",
@@ -427,13 +412,12 @@ const t=k=>(I18N[lang]&&I18N[lang][k])||k;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-
-/* ============ الحالة ============ */
 const state={live:[],liveCats:[],vod:[],vodCats:[],series:[],seriesCats:[],session:null,account:null,loaded:false};
 let favs=load("streamora_favs",{}), cont=load("streamora_cont",[]), featured=null;
 let liveFilter="all", movieFilter="all", seriesFilter="all", hls=null, currentItem=null, toastTimer=null;
-
-/* بيانات تجريبية */
+let proxyBase="";
+function normProxy(v){v=(v||"").trim();if(!v)return "";if(v.includes("?url="))return v;return v.replace(/\/+$/,"")+"/?url=";}
+const px=u=>proxyBase?proxyBase+encodeURIComponent(u):u;
 const DEMO={
  live:[{id:"d_l1",type:"live",tKey:"ch1_name",sKey:"ch1_prog",cat:"general",g:1},{id:"d_l2",type:"live",tKey:"ch2_name",sKey:"ch2_prog",cat:"sports",g:2},{id:"d_l3",type:"live",tKey:"ch3_name",sKey:"ch3_prog",cat:"news",g:3},{id:"d_l4",type:"live",tKey:"ch4_name",sKey:"ch4_prog",cat:"kids",g:4},{id:"d_l5",type:"live",tKey:"ch5_name",sKey:"ch5_prog",cat:"cat_movies",g:5}],
  liveCats:[{id:"general",k:"cat_general"},{id:"sports",k:"cat_sports"},{id:"news",k:"cat_news"},{id:"kids",k:"cat_kids"},{id:"cat_movies",k:"cat_movies"}],
@@ -441,12 +425,9 @@ const DEMO={
  vodCats:[{id:"cat_action",k:"cat_action"},{id:"cat_scifi",k:"cat_scifi"},{id:"cat_drama",k:"cat_drama"},{id:"cat_adv",k:"cat_adv"},{id:"cat_cinema",k:"cat_cinema"}],
  series:[{id:"d_s1",type:"series",tKey:"s1_title",sKey:"s1_sub",cat:"cat_drama",g:5},{id:"d_s2",type:"series",tKey:"s2_title",sKey:"s2_sub",cat:"cat_action",g:6},{id:"d_s3",type:"series",tKey:"s3_title",sKey:"s3_sub",cat:"cat_drama",g:1},{id:"d_s4",type:"series",tKey:"s4_title",sKey:"s4_sub",cat:"cat_general",g:3},{id:"d_s5",type:"series",tKey:"s5_title",sKey:"s5_sub",cat:"cat_adv",g:4}],
  seriesCats:[{id:"cat_drama",k:"cat_drama"},{id:"cat_action",k:"cat_action"},{id:"cat_general",k:"cat_general"},{id:"cat_adv",k:"cat_adv"}]};
-
 const titleOf=i=>i.tKey?t(i.tKey):(i.title||"");
 const subOf=i=>i.sKey?t(i.sKey):(i.sub||"");
 const catLabel=c=>c.k?t(c.k):(c.name||t("k_all"));
-
-/* ============ اللغة والثيم ============ */
 function applyLang(){
  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
@@ -455,18 +436,14 @@ function applyLang(){
  $("#eyeBtn").textContent=t($("#passInput").type==="password"?"show_pass":"hide_pass");
  const a=$(".nav-item.active"); if(a)$("#pageTitle").textContent=t("nav_"+a.dataset.page);
 }
-function applyTheme(th){document.documentElement.dataset.theme=th;localStorage.setItem("streamora_theme",th);
- $$(".swatch").forEach(s=>s.classList.toggle("active",s.dataset.themeSet===th));}
+function applyTheme(th){document.documentElement.dataset.theme=th;localStorage.setItem("streamora_theme",th);$$(".swatch").forEach(s=>s.classList.toggle("active",s.dataset.themeSet===th));}
 $$(".lang-toggle").forEach(b=>b.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("streamora_lang",lang);applyLang();renderAll();}));
 $$("[data-theme-set]").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.themeSet)));
-
-/* ============ أدوات ============ */
 function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
 function updateClock(){$("#clock").textContent=new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"});}
 updateClock();setInterval(updateClock,1000);
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-/* ============ القوالب ============ */
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h}
 function cardHTML(i,withProg){
  const fav=favs[i.id]?"on":"";
  const poster=`<div class="poster g${i.g||((Math.abs(hash(i.id))%6)+1)}">${i.img?`<img loading="lazy" src="${esc(i.img)}" onerror="this.remove()" alt="">`:""}<span class="ph-letter">${esc(titleOf(i)[0]||"S")}</span><span class="tag">${i.type==="live"?t("nav_live"):i.type==="movie"?t("nav_movies"):t("nav_series")}</span><button type="button" class="fav-btn focusable ${fav}" data-fav="${esc(i.id)}" tabindex="0">${favs[i.id]?"★":"☆"}</button></div>`;
@@ -477,11 +454,7 @@ function channelHTML(i){
  const fav=favs[i.id]?"on":"";
  return `<article class="channel focusable" tabindex="0" data-id="${esc(i.id)}" data-type="live"><div class="channel-logo">${i.img?`<img loading="lazy" src="${esc(i.img)}" onerror="this.remove()" alt="">`:esc(titleOf(i)[0]||"T")}</div><div class="channel-meta"><strong>${esc(titleOf(i))}</strong><span>${esc(subOf(i))}</span></div><button type="button" class="fav-btn focusable ${fav}" data-fav="${esc(i.id)}" tabindex="0" style="position:static">${favs[i.id]?"★":"☆"}</button><div class="live">LIVE</div></article>`;
 }
-function hash(s){let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))|0;return h}
 function emptyHTML(msg){return `<div class="empty" style="grid-column:1/-1"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span>${esc(msg)}</div>`;}
-function skelHTML(n){return Array.from({length:n},()=>`<div class="skel"></div>`).join("");}
-
-/* ============ العرض ============ */
 function renderHome(){
  featured=state.vod[0]||state.series[0]||state.live[0]||null;
  $("#heroTitle").textContent=featured?titleOf(featured):"Streamora";
@@ -516,7 +489,6 @@ function renderSettings(){const a=state.account;
  $("#accServer").textContent=a?.server||"—";$("#accUser").textContent=a?.user||"—";
  $("#accExp").textContent=a?.exp?new Date(a.exp*1000).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB"):"—";}
 function renderAll(){renderHome();renderLive();renderMovies();renderSeries();renderFavs();renderSearch();renderSettings();}
-
 function showView(page){
  $$(".view").forEach(v=>v.hidden=v.id!=="view-"+page);
  $$(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
@@ -524,14 +496,13 @@ function showView(page){
  if(page==="live")renderLive(); if(page==="movies")renderMovies(); if(page==="series")renderSeries();
  if(page==="favs")renderFavs(); if(page==="settings")renderSettings(); if(page==="search")setTimeout(()=>$("#searchInput").focus(),80);
 }
-
-/* ============ جلب حقيقي: Xtream ============ */
 function normServer(s){s=s.trim();if(!/^https?:\/\//i.test(s))s="http://"+s;return s.replace(/\/+$/,"");}
-async function fetchT(url,ms=12000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);
+async function fetchT(url,ms=15000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);
  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return r;}finally{clearTimeout(to);}}
 async function loadXtream(se){
+ if(se.proxy)proxyBase=normProxy(se.proxy);
  const S=normServer(se.server);
- const api=a=>fetchT(`${S}/player_api.php?username=${encodeURIComponent(se.user)}&password=${encodeURIComponent(se.pass)}${a?"&action="+a:""}`).then(r=>r.json());
+ const api=a=>fetchT(px(`${S}/player_api.php?username=${encodeURIComponent(se.user)}&password=${encodeURIComponent(se.pass)}${a?"&action="+a:""}`),20000).then(r=>r.json());
  const auth=await api("");
  if(!auth||auth.user_info?.auth!==1)throw new Error("AUTH");
  state.account={server:S,user:se.user,exp:auth.user_info?.exp_date?+auth.user_info.exp_date:null};
@@ -541,12 +512,11 @@ async function loadXtream(se){
  state.liveCats=(lc||[]).map(c=>({id:String(c.category_id),name:c.category_name}));
  state.vodCats=(vc||[]).map(c=>({id:String(c.category_id),name:c.category_name}));
  state.seriesCats=(sc||[]).map(c=>({id:String(c.category_id),name:c.category_name}));
- state.live=(ls||[]).map(x=>({id:"l_"+x.stream_id,type:"live",title:x.name,sub:lcM[x.category_id]||"",img:x.stream_icon,cat:String(x.category_id||""),url:`${S}/live/${encodeURIComponent(se.user)}/${encodeURIComponent(se.pass)}/${x.stream_id}.m3u8`}));
- state.vod=(vs||[]).map(x=>({id:"m_"+x.stream_id,type:"movie",title:x.name,sub:(x.rating?"★ "+x.rating:"")+" | "+(vcM[x.category_id]||""),img:x.stream_icon,cat:String(x.category_id||""),url:`${S}/movie/${encodeURIComponent(se.user)}/${encodeURIComponent(se.pass)}/${x.stream_id}.${x.container_extension||"mp4"}`}));
+ state.live=(ls||[]).map(x=>({id:"l_"+x.stream_id,type:"live",title:x.name,sub:lcM[x.category_id]||"",img:x.stream_icon,cat:String(x.category_id||""),url:px(`${S}/live/${encodeURIComponent(se.user)}/${encodeURIComponent(se.pass)}/${x.stream_id}.m3u8`)}));
+ state.vod=(vs||[]).map(x=>({id:"m_"+x.stream_id,type:"movie",title:x.name,sub:(x.rating?"★ "+x.rating:"")+" | "+(vcM[x.category_id]||""),img:x.stream_icon,cat:String(x.category_id||""),url:px(`${S}/movie/${encodeURIComponent(se.user)}/${encodeURIComponent(se.pass)}/${x.stream_id}.${x.container_extension||"mp4"}`)}));
  state.series=(sr||[]).map(x=>({id:"s_"+x.series_id,type:"series",title:x.name,sub:scM[x.category_id]||"",img:x.cover,cat:String(x.category_id||""),sid:x.series_id}));
  state.session=se;state.loaded=true;
 }
-/* ============ جلب حقيقي: M3U ============ */
 function parseM3U(text){
  const lines=text.split(/\r?\n/);const out={live:[],vod:[],series:[],liveCats:[],vodCats:[],seriesCats:[]};
  const cats={live:{},vod:{},series:{}};let cur=null;
@@ -559,9 +529,9 @@ function parseM3U(text){
   } else if(!line.startsWith("#")&&cur){
    const g=cur.group.toLowerCase();
    const type=/movie|film|أفلام|سينما|cinema/.test(g)?"movie":/series|مسلسل|show/.test(g)?"series":"live";
-   const item={id:type[0]+"_"+hash(line),type,title:cur.name,sub:cur.group,img:cur.logo,cat:cur.group,url:line};
+   const item={id:type[0]+"_"+hash(line),type,title:cur.name,sub:cur.group,img:cur.logo,cat:cur.group,url:px(line)};
    if(type==="live")out.live.push(item);else if(type==="movie")out.vod.push(item);else out.series.push(item);
-   if(cur.group&&!cats[type][cur.group]){cats[type][cur.group]=1;}
+   if(cur.group&&!cats[type][cur.group])cats[type][cur.group]=1;
    cur=null;
   }}
  out.liveCats=Object.keys(cats.live).map(n=>({id:n,name:n}));
@@ -570,7 +540,8 @@ function parseM3U(text){
  return out;
 }
 async function loadM3U(se){
- const r=await fetchT(se.url,20000);const text=await r.text();
+ if(se.proxy)proxyBase=normProxy(se.proxy);
+ const r=await fetchT(px(se.url),25000);const text=await r.text();
  if(!text.includes("#EXTINF"))throw new Error("CONN");
  const p=parseM3U(text);
  state.live=p.live;state.vod=p.vod;state.series=p.series;state.liveCats=p.liveCats;state.vodCats=p.vodCats;state.seriesCats=p.seriesCats;
@@ -580,13 +551,13 @@ async function loadM3U(se){
 function useDemo(){
  state.live=DEMO.live;state.liveCats=DEMO.liveCats;state.vod=DEMO.vod;state.vodCats=DEMO.vodCats;state.series=DEMO.series;state.seriesCats=DEMO.seriesCats;
  state.account=null;state.session={type:"demo"};state.loaded=true;
- if(!cont.length)cont=[{...DEMO.vod[0],pct:.35,tKey:DEMO.vod[0].tKey},{...DEMO.vod[1],pct:.68},{...DEMO.vod[2],pct:.12}];
+ if(!cont.length)cont=[{...DEMO.vod[0],pct:.35},{...DEMO.vod[1],pct:.68},{...DEMO.vod[2],pct:.12}];
 }
-
-/* ============ تسجيل الدخول ============ */
 let activeTab="xtream";
 $$(".tab").forEach(tb=>tb.addEventListener("click",()=>{activeTab=tb.dataset.tab;$$(".tab").forEach(x=>x.classList.toggle("active",x===tb));$$(".fields").forEach(p=>p.hidden=p.dataset.pane!==activeTab);$("#loginErr").classList.remove("show");}));
 $("#eyeBtn").addEventListener("click",()=>{const p=$("#passInput");p.type=p.type==="password"?"text":"password";$("#eyeBtn").textContent=t(p.type==="password"?"show_pass":"hide_pass");});
+$("#pubProxyBtn").addEventListener("click",()=>{$("#proxyInput").value="https://api.allorigins.win/raw?url=";});
+$("#clearProxyBtn").addEventListener("click",()=>{$("#proxyInput").value="";});
 $("#loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const err=$("#loginErr");err.classList.remove("show");
@@ -595,12 +566,12 @@ $("#loginForm").addEventListener("submit",async e=>{
    let srv=$("#serverInput").value.trim(),u=$("#userInput").value.trim(),pw=$("#passInput").value.trim();
    try{const U=new URL(/^https?:/i.test(srv)?srv:"http://"+srv);
      if(!u&&U.searchParams.get("username")){u=U.searchParams.get("username");pw=pw||U.searchParams.get("password")||"";srv=U.origin;}}catch(_){}
-   if(!srv||!u||!pw){err.textContent=t("err_fill");err.classList.add("show");$(".login-card").classList.add("shake");setTimeout(()=>$(".login-card").classList.remove("shake"),450);return;}
-   se={type:"xtream",server:srv,user:u,pass:pw};
+   if(!srv||!u||!pw){err.textContent=t("err_fill");err.classList.add("show");return;}
+   se={type:"xtream",server:srv,user:u,pass:pw,proxy:$("#proxyInput").value.trim()};
  }else{
    const url=$("#m3uInput").value.trim();
    if(!url){err.textContent=t("err_fill");err.classList.add("show");return;}
-   se={type:"m3u",url,name:$("#plistName").value.trim()};
+   se={type:"m3u",url,name:$("#plistName").value.trim(),proxy:$("#proxyInput").value.trim()};
  }
  $("#loginSpin").style.display="";$("#loginBtn").disabled=true;
  try{
@@ -608,7 +579,10 @@ $("#loginForm").addEventListener("submit",async e=>{
    if($("#rememberChk").checked)save("streamora_session",se);else sessionStorage.setItem("streamora_session",JSON.stringify(se));
    enterApp();toast(t("toast_welcome"));
  }catch(ex){
-   err.textContent=(ex&&ex.message==="AUTH")?t("k_auth_err"):t("k_conn_err");err.classList.add("show");
+   const target=(se.type==="xtream"?normServer(se.server):se.url)||"";
+   const mixed=!se.proxy&&location.protocol==="https:"&&target.startsWith("http:");
+   err.textContent=(ex&&ex.message==="AUTH")?t("k_auth_err"):(mixed?t("k_mixed_err"):t("k_conn_err"));
+   err.classList.add("show");
    $(".login-card").classList.add("shake");setTimeout(()=>$(".login-card").classList.remove("shake"),450);
  }finally{$("#loginSpin").style.display="none";$("#loginBtn").disabled=false;}
 });
@@ -616,16 +590,13 @@ $("#demoBtn").addEventListener("click",()=>{useDemo();sessionStorage.setItem("st
 function enterApp(){
  const s=state.session;
  if(s&&s.user)$("#avatar").textContent=s.user[0].toUpperCase();
- loginHide();renderAll();showView("home");
+ $("#loginScreen").classList.add("hide");renderAll();showView("home");
 }
-function loginHide(){$("#loginScreen").classList.add("hide");}
 $$(".logout-btn").forEach(b=>b.addEventListener("click",()=>{
  localStorage.removeItem("streamora_session");sessionStorage.removeItem("streamora_session");
  state.live=[];state.vod=[];state.series=[];state.liveCats=[];state.vodCats=[];state.seriesCats=[];state.account=null;state.loaded=false;
  $("#passInput").value="";$("#loginScreen").classList.remove("hide");toast(t("toast_logout"));
 }));
-
-/* ============ تنقل ============ */
 $("#topSearchBtn").addEventListener("click",()=>showView("search"));
 $("#searchInput").addEventListener("input",renderSearch);
 document.addEventListener("click",e=>{
@@ -640,7 +611,6 @@ document.addEventListener("click",e=>{
  const nav=e.target.closest(".nav-item");
  if(nav){e.preventDefault();showView(nav.dataset.page);return;}
  const el=e.target.closest("[data-id]");
- if(el&&!$("#player").hidden===false&&false){}
  if(el&&$("#loginScreen").classList.contains("hide")){
    const item=findItem(el.dataset.id);if(!item)return;
    if(item.type==="series")openSeries(item);else play(item);
@@ -654,8 +624,6 @@ function toggleFav(id){
 }
 $("#heroPlay").addEventListener("click",()=>{if(featured){featured.type==="series"?openSeries(featured):play(featured);}});
 $("#heroFav").addEventListener("click",()=>{if(featured)toggleFav(featured.id);});
-
-/* ============ مودال المسلسل ============ */
 async function openSeries(item){
  $("#smTitle").textContent=titleOf(item);$("#seriesModal").hidden=false;
  $("#smEps").innerHTML=`<div class="empty"><div class="p-spin"></div>${esc(t("k_ep_load"))}</div>`;
@@ -663,9 +631,9 @@ async function openSeries(item){
  if(state.session?.type==="xtream"&&item.sid){
    try{
      const S=normServer(state.session.server);
-     const r=await fetchT(`${S}/player_api.php?username=${encodeURIComponent(state.session.user)}&password=${encodeURIComponent(state.session.pass)}&action=get_series_info&series_id=${item.sid}`);
+     const r=await fetchT(px(`${S}/player_api.php?username=${encodeURIComponent(state.session.user)}&password=${encodeURIComponent(state.session.pass)}&action=get_series_info&series_id=${item.sid}`),20000);
      const j=await r.json();
-     Object.entries(j.episodes||{}).forEach(([season,arr])=>{(arr||[]).forEach(ep=>eps.push({name:(t("k_episode")+(ep.episode_num||""))+" — S"+season,url:`${S}/series/${encodeURIComponent(state.session.user)}/${encodeURIComponent(state.session.pass)}/${ep.id}.${ep.container_extension||"mp4"}`}));});
+     Object.entries(j.episodes||{}).forEach(([season,arr])=>{(arr||[]).forEach(ep=>eps.push({name:(t("k_episode")+(ep.episode_num||""))+" — S"+season,url:px(`${S}/series/${encodeURIComponent(state.session.user)}/${encodeURIComponent(state.session.pass)}/${ep.id}.${ep.container_extension||"mp4"}`)}));});
    }catch(_){}
  }
  if(!eps.length)eps=Array.from({length:6},(_,i)=>({name:t("k_episode")+(i+1),url:""}));
@@ -676,8 +644,6 @@ async function openSeries(item){
  }));
 }
 $("#smClose").addEventListener("click",()=>$("#seriesModal").hidden=true);
-
-/* ============ المشغل الحقيقي ============ */
 const video=$("#video");
 function fmt(s){if(!isFinite(s))s=0;const m=Math.floor(s/60),ss=Math.floor(s%60);return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");}
 function play(item){
@@ -689,7 +655,7 @@ function play(item){
  if(hls){hls.destroy();hls=null;}
  video.removeAttribute("src");video.load();
  const url=item.url||"";
- if(!url){video.removeAttribute("src");$("#pSpin").hidden=true;$("#pNote").hidden=false;$("#pNote").textContent=t("k_demo_mode");}
+ if(!url){$("#pSpin").hidden=true;$("#pNote").hidden=false;$("#pNote").textContent=t("k_demo_mode");}
  else if(url.includes(".m3u8")&&typeof Hls!=="undefined"&&Hls.isSupported()){
    hls=new Hls({maxBufferLength:30});hls.loadSource(url);hls.attachMedia(video);
    hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){$("#pSpin").hidden=true;$("#pErr").textContent=t("k_stream_err");$("#pErr").classList.add("show");}});
@@ -717,12 +683,8 @@ function closePlayer(){
 }
 $("#pClose").addEventListener("click",closePlayer);
 $("#pClose2").addEventListener("click",closePlayer);
-
-/* ============ إعدادات إضافية ============ */
 $("#btnClearFavs").addEventListener("click",()=>{favs={};save("streamora_favs",favs);renderAll();toast(t("k_cleared"));});
 $("#btnClearCont").addEventListener("click",()=>{cont=[];save("streamora_cont",cont);renderAll();toast(t("k_cleared"));});
-
-/* ============ كيبورد التلفزيون ============ */
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){if(!$("#seriesModal").hidden){$("#seriesModal").hidden=true;return;}if(!$("#player").hidden){closePlayer();return;}}
  const a=document.activeElement;
@@ -752,20 +714,18 @@ function moveFocus(dir){
   if(!v)continue;const sc=p+s*2.1;if(sc<bs){bs=sc;best=el;}}
  if(best)best.focus();
 }
-
-/* ============ البداية ============ */
 applyTheme(localStorage.getItem("streamora_theme")||"aurora");
 applyLang();
 const savedS=localStorage.getItem("streamora_session")||sessionStorage.getItem("streamora_session");
 (async()=>{
  if(savedS){
    const se=JSON.parse(savedS);
-   if(se.type==="demo"){useDemo();loginHide();renderAll();showView("home");}
+   if(se.type==="demo"){useDemo();$("#loginScreen").classList.add("hide");renderAll();showView("home");}
    else{
      try{
        if(se.type==="xtream")await loadXtream(se);else await loadM3U(se);
-       loginHide();renderAll();showView("home");
-     }catch(_){/* يبقى على شاشة الدخول */}
+       $("#loginScreen").classList.add("hide");renderAll();showView("home");
+     }catch(_){}
    }
  }
 })();
