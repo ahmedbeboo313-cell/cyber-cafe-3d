@@ -736,7 +736,7 @@ function play(item){
  if(!url){$("#pSpin").hidden=true;$("#pNote").hidden=false;$("#pNote").textContent=t("k_demo_mode");}
  else if(url.includes(".m3u8")&&typeof Hls!=="undefined"&&Hls.isSupported()){
    hls=new Hls({maxBufferLength:30});hls.loadSource(url);hls.attachMedia(video);
-   hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){$("#pSpin").hidden=true;$("#pErr").textContent=t("k_stream_err");$("#pErr").classList.add("show");}});
+   hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){$("#pSpin").hidden=true;$("#pErr").textContent=t("k_stream_err")+" ["+(d.type||"")+":"+(d.details||"")+"]";$("#pErr").classList.add("show");}});
  }else{video.src=url;}
  video.play().catch(()=>{});
  if(item.type==="movie"||item.type==="episode")pushContinue(item);
@@ -747,7 +747,7 @@ function pushContinue(item){
 }
 video.addEventListener("waiting",()=>$("#pSpin").hidden=false);
 video.addEventListener("playing",()=>{$("#pSpin").hidden=true;$("#pErr").classList.remove("show");});
-video.addEventListener("error",()=>{if(currentItem&&currentItem.url){$("#pSpin").hidden=true;$("#pErr").textContent=t("k_stream_err");$("#pErr").classList.add("show");}});
+video.addEventListener("error",()=>{if(currentItem&&currentItem.url){$("#pSpin").hidden=true;const ec=video.error?video.error.code:"?";$("#pErr").textContent=t("k_stream_err")+" [video:"+ec+"]";$("#pErr").classList.add("show");}});
 video.addEventListener("timeupdate",()=>{if(video.duration){$("#seek").value=Math.round(video.currentTime/video.duration*1000);$("#pTime").textContent=fmt(video.currentTime)+" / "+fmt(video.duration);
  if(currentItem&&(currentItem.type==="movie"||currentItem.type==="episode")){const c=cont.find(x=>x.id===currentItem.id);if(c){c.pct=video.currentTime/video.duration;const n=Date.now();if(n-lastSave>5000){lastSave=n;save("streamora_cont",cont);}}}}});
 $("#seek").addEventListener("input",()=>{if(video.duration)video.currentTime=$("#seek").value/1000*video.duration;});
