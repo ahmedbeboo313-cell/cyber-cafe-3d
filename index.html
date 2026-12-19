@@ -648,7 +648,8 @@ $("#loginForm").addEventListener("submit",async e=>{
  }catch(ex){
    const target=(se.type==="xtream"?normServer(se.server):se.url)||"";
    const mixed=!se.proxy&&location.protocol==="https:"&&target.startsWith("http:");
-   const base=(ex&&ex.message==="AUTH")?t("k_auth_err"):(mixed?t("k_mixed_err"):t("k_conn_err"));
+   const rs=(ex&&ex.message)||"";
+   const base=(ex&&ex.message==="AUTH")?t("k_auth_err"):(/401|403/.test(rs)?(lang==="ar"?"السيرفر رفض الطلب عبر البروكسي (401/403): غالباً حماية السيرفر بتصد Cloudflare أو البيانات غير صحيحة.":"Server rejected proxied request (401/403): server protection blocking Cloudflare, or bad credentials."):(mixed?t("k_mixed_err"):t("k_conn_err")));
    const reason=(ex&&ex.message&&ex.message!=="AUTH")?ex.message:"";
    err.textContent=base+(reason?" — ("+reason.slice(0,90)+")":"");
    err.classList.add("show");
