@@ -1,1375 +1,618 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nova Play | مشغل تلفزيوني احترافي</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #05070c;
-      --surface: rgba(255, 255, 255, 0.05);
-      --card: #0e1420;
-      --card-2: #121a28;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #e8b04b;
-      --gold-2: #ffd58a;
-      --line: rgba(255, 255, 255, 0.08);
-      --danger: #ef4444;
-      --radius: 24px;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      height: 100%;
-      font-family: "Cairo", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      overflow: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(232, 176, 75, 0.12), transparent 22%),
-        radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.12), transparent 24%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    button,
-    a,
-    article,
-    section {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Splash */
-    .splash {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(232, 176, 75, 0.12), transparent 25%),
-        var(--bg);
-      transition: opacity 0.55s ease;
-    }
-
-    .splash.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .splash-card {
-      display: grid;
-      place-items: center;
-      gap: 18px;
-      text-align: center;
-    }
-
-    .splash-logo {
-      width: 92px;
-      height: 92px;
-      border-radius: 30px;
-      display: grid;
-      place-items: center;
-      font-size: 42px;
-      font-weight: 900;
-      color: #151005;
-      background: linear-gradient(135deg, var(--gold), #b97f1d);
-      box-shadow: 0 24px 70px rgba(232, 176, 75, 0.24);
-    }
-
-    .splash-title {
-      font-size: 42px;
-      font-weight: 900;
-    }
-
-    .splash-title span {
-      color: var(--gold);
-    }
-
-    .splash-sub {
-      color: var(--muted);
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .spinner {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 3px solid rgba(232, 176, 75, 0.18);
-      border-top-color: var(--gold);
-      animation: spin 0.9s linear infinite;
-      margin-top: 10px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* App */
-    .app {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 290px 1fr;
-      height: 100vh;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      padding: 26px 18px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-inline-end: 1px solid var(--line);
-      overflow: auto;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 34px;
-      padding-inline: 8px;
-    }
-
-    .brand-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: 900;
-      color: #171104;
-      background: linear-gradient(135deg, var(--gold), #bb8120);
-      box-shadow: 0 14px 34px rgba(232, 176, 75, 0.2);
-    }
-
-    .brand-text {
-      font-size: 27px;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .brand-text span {
-      color: var(--gold);
-    }
-
-    .nav {
-      display: grid;
-      gap: 10px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 15px;
-      border-radius: 18px;
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 18px;
-      border: 1px solid transparent;
-      background: transparent;
-    }
-
-    .nav-item.active {
-      color: var(--text);
-      background: rgba(232, 176, 75, 0.10);
-      border-color: rgba(232, 176, 75, 0.22);
-      box-shadow: inset 0 0 30px rgba(232, 176, 75, 0.03);
-    }
-
-    .icon {
-      width: 24px;
-      height: 24px;
-      flex: 0 0 auto;
-    }
-
-    .icon svg {
-      width: 100%;
-      height: 100%;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Main */
-    .main {
-      overflow-y: auto;
-      padding: 26px 32px 42px;
-      scroll-behavior: smooth;
-    }
-
-    .main::-webkit-scrollbar,
-    .cards::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-
-    .main::-webkit-scrollbar-thumb,
-    .cards::-webkit-scrollbar-thumb {
-      background: rgba(232, 176, 75, 0.22);
-      border-radius: 999px;
-    }
-
-    .main::-webkit-scrollbar-track,
-    .cards::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding-bottom: 18px;
-      background: linear-gradient(to bottom, rgba(5,7,12,0.98) 55%, rgba(5,7,12,0));
-    }
-
-    .page-title {
-      font-size: 34px;
-      font-weight: 900;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .chip {
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .clock {
-      min-width: 86px;
-      text-align: center;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: rgba(232, 176, 75, 0.08);
-      border: 1px solid rgba(232, 176, 75, 0.16);
-      color: var(--gold-2);
-      font-weight: 900;
-      font-size: 14px;
-    }
-
-    .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: #171104;
-      background: linear-gradient(135deg, var(--gold), #bc821f);
-      box-shadow: 0 12px 28px rgba(232, 176, 75, 0.18);
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 400px;
-      border-radius: 36px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: flex-end;
-      padding: 38px;
-      margin-bottom: 30px;
-      background:
-        linear-gradient(120deg, rgba(8,12,22,0.94), rgba(17,24,39,0.9) 40%, rgba(45,31,8,0.72) 100%),
-        radial-gradient(circle at 78% 18%, rgba(232,176,75,0.34), transparent 26%),
-        radial-gradient(circle at 18% 82%, rgba(37,99,235,0.22), transparent 24%),
-        #090d16;
-    }
-
-    .hero-content {
-      position: relative;
-      max-width: 760px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .badge {
-      width: fit-content;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(232, 176, 75, 0.14);
-      border: 1px solid rgba(232, 176, 75, 0.28);
-      color: var(--gold-2);
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .hero h1 {
-      font-size: 68px;
-      line-height: 1.02;
-      font-weight: 900;
-    }
-
-    .hero p {
-      max-width: 680px;
-      color: #cbd5e1;
-      font-size: 22px;
-      line-height: 1.75;
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 6px;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 18px;
-      padding: 14px 24px;
-      font-family: inherit;
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--gold), #c4881f);
-      color: #191203;
-      box-shadow: 0 16px 35px rgba(232, 176, 75, 0.22);
-    }
-
-    .btn.ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    /* Rows */
-    .row {
-      margin-bottom: 30px;
-    }
-
-    .row-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    .row-head h2 {
-      font-size: 27px;
-      font-weight: 900;
-    }
-
-    .row-link {
-      color: var(--gold);
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .cards {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      padding: 6px 2px 18px;
-      scroll-snap-type: x mandatory;
-    }
-
-    .card,
-    .channel {
-      scroll-snap-align: start;
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)), var(--card);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
-      position: relative;
-    }
-
-    .card {
-      min-width: 224px;
-      overflow: hidden;
-    }
-
-    .poster {
-      height: 305px;
-      position: relative;
-    }
-
-    .poster::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(5, 7, 12, 0.78), transparent 42%);
-    }
-
-    .tag {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .p1 { background: linear-gradient(135deg, #7c3aed, #2563eb); }
-    .p2 { background: linear-gradient(135deg, #b45309, #ef4444); }
-    .p3 { background: linear-gradient(135deg, #065f46, #22c55e); }
-    .p4 { background: linear-gradient(135deg, #111827, #64748b); }
-    .p5 { background: linear-gradient(135deg, #7f1d1d, #f59e0b); }
-    .p6 { background: linear-gradient(135deg, #1d4ed8, #06b6d4); }
-
-    .card-info {
-      padding: 16px 16px 14px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .card-info strong {
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .card-info span {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .progress {
-      height: 5px;
-      margin: 0 16px 18px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .progress i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-    }
-
-    /* Channels */
-    .channel {
-      min-width: 350px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px;
-    }
-
-    .channel-logo {
-      width: 70px;
-      height: 70px;
-      border-radius: 22px;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      font-weight: 900;
-      color: #fff;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
-      flex: 0 0 auto;
-    }
-
-    .c1 { background: linear-gradient(135deg, #e8b04b, #9a6206); }
-    .c2 { background: linear-gradient(135deg, #2563eb, #0ea5e9); }
-    .c3 { background: linear-gradient(135deg, #ef4444, #b91c1c); }
-    .c4 { background: linear-gradient(135deg, #22c55e, #059669); }
-    .c5 { background: linear-gradient(135deg, #8b5cf6, #d946ef); }
-
-    .channel-meta {
-      flex: 1;
-      display: grid;
-      gap: 8px;
-    }
-
-    .channel-meta strong {
-      font-size: 20px;
-      font-weight: 900;
-    }
-
-    .channel-meta span {
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .epg {
-      height: 5px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255,255,255,0.08);
-    }
-
-    .epg i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-    }
-
-    .live {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.13);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    /* Player */
-    .player {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: #000;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-    }
-
-    .player[hidden] {
-      display: none;
-    }
-
-    .player-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(232,176,75,0.16), transparent 24%),
-        radial-gradient(circle at 15% 85%, rgba(37,99,235,0.12), transparent 22%),
-        linear-gradient(135deg, #04060b, #0a101c 48%, #191203);
-      animation: glow 5s ease-in-out infinite;
-    }
-
-    @keyframes glow {
-      0%, 100% { opacity: 0.88; }
-      50% { opacity: 1; }
-    }
-
-    .player-top,
-    .player-center,
-    .player-bottom {
-      position: relative;
-      z-index: 2;
-    }
-
-    .player-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 28px;
-    }
-
-    .player-title {
-      font-size: 30px;
-      font-weight: 900;
-    }
-
-    .close {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    .player-center {
-      display: grid;
-      place-items: center;
-    }
-
-    .play-badge {
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 44px;
-      color: var(--gold-2);
-      background: rgba(232, 176, 75, 0.12);
-      border: 1px solid rgba(232, 176, 75, 0.28);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
-    }
-
-    .player-bottom {
-      padding: 26px 28px 32px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .player-progress {
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255,255,255,0.10);
-    }
-
-    .player-progress i {
-      display: block;
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-2));
-      transition: width 0.25s linear;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .player-controls .group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn.small {
-      padding: 11px 16px;
-      font-size: 16px;
-      border-radius: 15px;
-    }
-
-    .time {
-      color: var(--muted);
-      font-weight: 900;
-      font-size: 15px;
-      min-width: 110px;
-      text-align: center;
-    }
-
-    /* Focus system */
-    .focusable {
-      transition:
-        transform 0.18s ease,
-        box-shadow 0.18s ease,
-        border-color 0.18s ease,
-        background 0.18s ease,
-        color 0.18s ease;
-    }
-
-    .focusable:focus,
-    .focusable:focus-visible {
-      outline: none;
-      position: relative;
-      z-index: 6;
-      border-color: rgba(232, 176, 75, 0.85) !important;
-      box-shadow:
-        0 0 0 3px rgba(232, 176, 75, 0.24),
-        0 22px 55px rgba(0, 0, 0, 0.48);
-    }
-
-    .card.focusable:focus,
-    .channel.focusable:focus {
-      transform: translateY(-5px) scale(1.035);
-    }
-
-    .hero.focusable:focus {
-      transform: scale(1.007);
-    }
-
-    .nav-item.focusable:focus,
-    .btn.focusable:focus,
-    .close.focusable:focus {
-      transform: scale(1.03);
-    }
-
-    @media (max-width: 1100px) {
-      .app {
-        grid-template-columns: 92px 1fr;
-      }
-
-      .brand-text,
-      .nav-item .label {
-        display: none;
-      }
-
-      .brand {
-        justify-content: center;
-      }
-
-      .nav-item {
-        justify-content: center;
-        padding: 15px 10px;
-      }
-
-      .main {
-        padding: 20px;
-      }
-
-      .hero h1 {
-        font-size: 44px;
-      }
-
-      .hero p {
-        font-size: 18px;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#05070c" />
+<title>Beboo Play | مشغل تلفزيوني احترافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070c; --surface:rgba(255,255,255,.05); --card:#0e1420; --text:#f8fafc;
+  --muted:#94a3b8; --gold:#e8b04b; --gold-2:#ffd58a; --line:rgba(255,255,255,.08);
+  --danger:#ef4444; --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:"Cairo",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:
+  radial-gradient(circle at 85% 12%,rgba(232,176,75,.12),transparent 22%),
+  radial-gradient(circle at 12% 88%,rgba(37,99,235,.12),transparent 24%);pointer-events:none;z-index:0}
+button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.icon{width:24px;height:24px;flex:0 0 auto}
+.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Splash ---------- */
+.splash{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:
+  radial-gradient(circle at 50% 30%,rgba(232,176,75,.12),transparent 25%),var(--bg);transition:opacity .55s ease}
+.splash.hide{opacity:0;pointer-events:none}
+.splash-card{display:grid;place-items:center;gap:16px;text-align:center}
+.splash-logo{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;font-size:44px;font-weight:900;color:#151005;
+  background:linear-gradient(135deg,var(--gold),#b97f1d);box-shadow:0 24px 70px rgba(232,176,75,.24)}
+.splash-title{font-size:42px;font-weight:900}
+.splash-title span{color:var(--gold)}
+.splash-sub{color:var(--muted);font-size:17px;font-weight:700}
+.spinner{width:50px;height:50px;border-radius:50%;border:3px solid rgba(232,176,75,.18);border-top-color:var(--gold);animation:spin .9s linear infinite;margin-top:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Login ---------- */
+.login{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:18px;transition:opacity .45s ease;
+  background:radial-gradient(circle at 80% 15%,rgba(232,176,75,.10),transparent 26%),
+             radial-gradient(circle at 15% 85%,rgba(37,99,235,.10),transparent 24%),rgba(4,6,11,.96)}
+.login.hide{opacity:0;pointer-events:none}
+.login-card{width:min(460px,94vw);max-height:92vh;overflow:auto;padding:30px 26px;border-radius:30px;border:1px solid var(--line);
+  background:rgba(10,14,22,.78);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:grid;gap:14px}
+.login-card.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.login-brand{display:flex;align-items:center;gap:12px;justify-content:center}
+.brand-logo{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px;font-weight:900;color:#171104;
+  background:linear-gradient(135deg,var(--gold),#bb8120);box-shadow:0 14px 34px rgba(232,176,75,.2)}
+.brand-text{font-size:27px;font-weight:900;line-height:1}
+.brand-text span{color:var(--gold)}
+.login-card h2{text-align:center;font-size:26px;font-weight:900}
+.login-sub{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margin-top:-6px}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:11px 8px;border-radius:12px;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,var(--gold),#c4881f);color:#171104;font-weight:900}
+.fields{display:grid;gap:12px}
+.field{display:grid;gap:7px}
+.field>span{font-size:13px;color:var(--muted);font-weight:800}
+.field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);font-size:15px;font-family:inherit}
+.field input:focus{outline:none;border-color:rgba(232,176,75,.7);box-shadow:0 0 0 3px rgba(232,176,75,.15)}
+.field input[type=url]{direction:ltr;text-align:left}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-inline-end:92px}
+.eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--gold);font-size:12px;font-weight:900;cursor:pointer;padding:6px}
+.remember{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
+.remember input{display:none}
+.remember .box{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;transition:.2s}
+.remember .box::after{content:"✓";color:#171104;font-weight:900;font-size:13px;opacity:0}
+.remember input:checked+.box{background:var(--gold);border-color:var(--gold)}
+.remember input:checked+.box::after{opacity:1}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:800}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.login-hint{font-size:12px;color:var(--muted);text-align:center;font-weight:700}
+
+/* ---------- Buttons ---------- */
+.btn{border:0;border-radius:18px;padding:14px 24px;font-size:19px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:10px;justify-content:center;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.btn.primary{background:linear-gradient(135deg,var(--gold),#c4881f);color:#191203;box-shadow:0 16px 35px rgba(232,176,75,.22)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:11px 16px;font-size:15px;border-radius:15px}
+.btn.full{width:100%}
+
+/* ---------- App layout ---------- */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:290px 1fr;height:100vh}
+.sidebar{display:flex;flex-direction:column;padding:24px 16px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border-inline-end:1px solid var(--line);overflow:auto}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:28px;padding-inline:6px}
+.nav{display:grid;gap:9px}
+.nav-item{display:flex;align-items:center;gap:14px;width:100%;padding:14px 15px;border-radius:18px;color:var(--muted);text-decoration:none;font-weight:800;font-size:17px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:start}
+.nav-item.active{color:var(--text);background:rgba(232,176,75,.10);border-color:rgba(232,176,75,.22)}
+.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.main{overflow-y:auto;padding:24px 30px 40px;scroll-behavior:smooth}
+.main::-webkit-scrollbar,.cards::-webkit-scrollbar{width:8px;height:8px}
+.main::-webkit-scrollbar-thumb,.cards::-webkit-scrollbar-thumb{background:rgba(232,176,75,.22);border-radius:999px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;
+  background:linear-gradient(to bottom,rgba(5,7,12,.98) 55%,rgba(5,7,12,0))}
+.page-title{font-size:32px;font-weight:900}
+.top-actions{display:flex;align-items:center;gap:10px}
+.chip{padding:9px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800}
+.clock{min-width:82px;text-align:center;padding:9px 13px;border-radius:999px;background:rgba(232,176,75,.08);border:1px solid rgba(232,176,75,.16);color:var(--gold-2);font-weight:900;font-size:14px}
+.lang-btn,.icon-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:900;font-size:14px;cursor:pointer}
+.icon-btn{padding:9px;width:42px;height:42px;color:var(--muted)}
+.avatar{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:900;color:#171104;background:linear-gradient(135deg,var(--gold),#bc821f)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:400px;border-radius:36px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:38px;margin-bottom:28px;
+  background:linear-gradient(120deg,rgba(8,12,22,.94),rgba(17,24,39,.9) 40%,rgba(45,31,8,.72) 100%),
+  radial-gradient(circle at 78% 18%,rgba(232,176,75,.34),transparent 26%),
+  radial-gradient(circle at 18% 82%,rgba(37,99,235,.22),transparent 24%),#090d16;
+  animation:fadeUp .55s ease backwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-content{position:relative;max-width:760px;display:grid;gap:14px}
+.badge{width:fit-content;padding:8px 14px;border-radius:999px;background:rgba(232,176,75,.14);border:1px solid rgba(232,176,75,.28);color:var(--gold-2);font-size:13px;font-weight:900}
+.hero h1{font-size:64px;line-height:1.05;font-weight:900}
+.hero p{max-width:680px;color:#cbd5e1;font-size:20px;line-height:1.75;font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:14px;font-weight:800}
+
+/* ---------- Rows & cards ---------- */
+.row{margin-bottom:28px;animation:fadeUp .55s ease backwards}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
+.row-head h2{font-size:26px;font-weight:900;padding-inline-start:12px;border-inline-start:4px solid var(--gold);border-radius:4px}
+.row-link{color:var(--gold);font-size:14px;font-weight:900}
+.cards{display:flex;gap:17px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.card,.channel{scroll-snap-align:start;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015)),var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.24);position:relative}
+.card{min-width:220px;overflow:hidden}
+.poster{height:300px;position:relative}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,12,.78),transparent 42%)}
+.tag{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:900}
+.p1{background:linear-gradient(135deg,#7c3aed,#2563eb)}.p2{background:linear-gradient(135deg,#b45309,#ef4444)}
+.p3{background:linear-gradient(135deg,#065f46,#22c55e)}.p4{background:linear-gradient(135deg,#111827,#64748b)}
+.p5{background:linear-gradient(135deg,#7f1d1d,#f59e0b)}.p6{background:linear-gradient(135deg,#1d4ed8,#06b6d4)}
+.card-info{padding:15px 15px 12px;display:grid;gap:5px}
+.card-info strong{font-size:17px;font-weight:900}
+.card-info span{color:var(--muted);font-size:13px;font-weight:700}
+.progress{height:5px;margin:0 15px 16px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.channel{min-width:340px;display:flex;align-items:center;gap:15px;padding:17px}
+.channel-logo{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;flex:0 0 auto;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.c1{background:linear-gradient(135deg,#e8b04b,#9a6206)}.c2{background:linear-gradient(135deg,#2563eb,#0ea5e9)}
+.c3{background:linear-gradient(135deg,#ef4444,#b91c1c)}.c4{background:linear-gradient(135deg,#22c55e,#059669)}
+.c5{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+.channel-meta{flex:1;display:grid;gap:7px}
+.channel-meta strong{font-size:19px;font-weight:900}
+.channel-meta span{color:var(--muted);font-size:13px;font-weight:700}
+.epg{height:5px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
+.epg i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+.live{padding:8px 12px;border-radius:999px;background:rgba(239,68,68,.13);color:#fca5a5;border:1px solid rgba(239,68,68,.25);font-size:12px;font-weight:900}
+
+/* ---------- Player ---------- */
+.player{position:fixed;inset:0;z-index:1000;background:#000;display:grid;grid-template-rows:auto 1fr auto}
+.player[hidden]{display:none}
+.player-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(232,176,75,.16),transparent 24%),
+  radial-gradient(circle at 15% 85%,rgba(37,99,235,.12),transparent 22%),linear-gradient(135deg,#04060b,#0a101c 48%,#191203);animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.88}50%{opacity:1}}
+.player-top,.player-center,.player-bottom{position:relative;z-index:2}
+.player-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px}
+.player-title{font-size:28px;font-weight:900}
+.close{width:54px;height:54px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:24px;cursor:pointer}
+.player-center{display:grid;place-items:center}
+.play-badge{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:42px;color:var(--gold-2);background:rgba(232,176,75,.12);border:1px solid rgba(232,176,75,.28)}
+.player-bottom{padding:24px 26px 30px;display:grid;gap:16px}
+.player-progress{height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.10)}
+.player-progress i{display:block;width:0%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .25s linear}
+.player-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.player-controls .group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.time{color:var(--muted);font-weight:900;font-size:15px;min-width:110px;text-align:center}
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:60;display:none;background:rgba(6,9,15,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav .nav-item{flex:1;flex-direction:column;gap:4px;font-size:10px;padding:8px 2px;border-radius:14px;justify-content:center}
+.bottom-nav .icon{width:22px;height:22px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,14px);z-index:1300;background:rgba(14,20,32,.95);border:1px solid rgba(232,176,75,.35);color:var(--text);padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Focus system (TV) ---------- */
+.focusable{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease,color .18s ease}
+.focusable:focus,.focusable:focus-visible{outline:none;position:relative;z-index:6;border-color:rgba(232,176,75,.85)!important;
+  box-shadow:0 0 0 3px rgba(232,176,75,.24),0 22px 55px rgba(0,0,0,.48)}
+.card.focusable:focus,.channel.focusable:focus{transform:translateY(-5px) scale(1.035)}
+.hero.focusable:focus{transform:scale(1.007)}
+.nav-item.focusable:focus,.btn.focusable:focus,.close.focusable:focus,.tab.focusable:focus,.lang-btn.focusable:focus,.icon-btn.focusable:focus{transform:scale(1.03)}
+input.focusable:focus,.eye.focusable:focus{transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1199px){
+  .app{grid-template-columns:92px 1fr}
+  .brand-text,.nav-item .label,.side-foot .label{display:none}
+  .brand{justify-content:center}
+  .nav-item{justify-content:center;padding:15px 10px}
+  .side-foot .btn{padding:12px}
+  .main{padding:20px}
+  .hero h1{font-size:44px}.hero p{font-size:17px}
+}
+@media (max-width:767px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .bottom-nav{display:flex}
+  .main{padding:16px 16px 96px}
+  .page-title{font-size:22px}
+  .hero{min-height:320px;padding:22px;border-radius:26px}
+  .hero h1{font-size:33px}.hero p{font-size:15px}
+  .btn{font-size:16px;padding:12px 18px}
+  .row-head h2{font-size:20px}.row-link{font-size:12px}
+  .cards{gap:12px}
+  .card{min-width:150px}.poster{height:205px}
+  .card-info strong{font-size:14px}.card-info span{font-size:11px}
+  .channel{min-width:250px;padding:13px}.channel-logo{width:52px;height:52px;font-size:12px}
+  .channel-meta strong{font-size:16px}
+  .login-card{padding:24px 18px}
+}
+@media (max-width:520px){.chip{display:none}}
+</style>
 </head>
-
 <body>
-  <!-- Splash -->
-  <div class="splash" id="splash">
-    <div class="splash-card">
-      <div class="splash-logo">N</div>
-      <div class="splash-title">Nova <span>Play</span></div>
-      <div class="splash-sub">مشغل تلفزيوني احترافي</div>
-      <div class="spinner"></div>
-    </div>
-  </div>
 
-  <!-- App -->
-  <div class="app">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-logo">N</div>
-        <div class="brand-text">Nova <span>Play</span></div>
+<!-- Splash -->
+<div class="splash" id="splash">
+  <div class="splash-card">
+    <div class="splash-logo">B</div>
+    <div class="splash-title">Beboo <span>Play</span></div>
+    <div class="splash-sub" data-i18n="tagline"></div>
+    <div class="spinner"></div>
+  </div>
+</div>
+
+<!-- Login -->
+<div class="login" id="loginScreen">
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="login-brand">
+      <div class="brand-logo">B</div>
+      <div class="brand-text">Beboo <span>Play</span></div>
+    </div>
+    <h2 data-i18n="login_title"></h2>
+    <p class="login-sub" data-i18n="login_sub"></p>
+
+    <div class="tabs">
+      <button type="button" class="tab focusable active" data-tab="xtream" data-i18n="tab_xtream"></button>
+      <button type="button" class="tab focusable" data-tab="m3u" data-i18n="tab_m3u"></button>
+    </div>
+
+    <div class="fields" data-pane="xtream">
+      <label class="field"><span data-i18n="field_server"></span>
+        <input class="focusable" id="serverInput" type="url" data-i18n-ph="ph_server" /></label>
+      <label class="field"><span data-i18n="field_user"></span>
+        <input class="focusable" id="userInput" type="text" data-i18n-ph="ph_user" /></label>
+      <label class="field"><span data-i18n="field_pass"></span>
+        <div class="pass-wrap">
+          <input class="focusable" id="passInput" type="password" data-i18n-ph="ph_pass" />
+          <button type="button" class="eye focusable" id="eyeBtn" data-i18n="show_pass"></button>
+        </div></label>
+    </div>
+
+    <div class="fields" data-pane="m3u" hidden>
+      <label class="field"><span data-i18n="field_url"></span>
+        <input class="focusable" id="m3uInput" type="url" data-i18n-ph="ph_url" /></label>
+      <label class="field"><span data-i18n="field_name"></span>
+        <input class="focusable" id="plistName" type="text" data-i18n-ph="ph_name" /></label>
+    </div>
+
+    <label class="remember"><input type="checkbox" id="rememberChk" checked /><span class="box"></span><span data-i18n="remember"></span></label>
+
+    <button type="submit" class="btn primary full focusable" data-i18n="btn_login"></button>
+    <div class="divider"><span data-i18n="or_text"></span></div>
+    <button type="button" class="btn ghost full focusable" id="demoBtn" data-i18n="btn_demo"></button>
+    <p class="login-hint" data-i18n="login_hint"></p>
+  </form>
+</div>
+
+<!-- App -->
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">B</div>
+      <div class="brand-text">Beboo <span>Play</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item focusable active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span class="label" data-i18n="nav_home"></span></a>
+      <a href="#" class="nav-item focusable" data-page="live"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg></span><span class="label" data-i18n="nav_live"></span></a>
+      <a href="#" class="nav-item focusable" data-page="movies"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M16 4v5"/></svg></span><span class="label" data-i18n="nav_movies"></span></a>
+      <a href="#" class="nav-item focusable" data-page="series"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/><path d="m9 12 3 3 3-3"/></svg></span><span class="label" data-i18n="nav_series"></span></a>
+      <a href="#" class="nav-item focusable" data-page="favs"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"/></svg></span><span class="label" data-i18n="nav_favs"></span></a>
+      <a href="#" class="nav-item focusable" data-page="search"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg></span><span class="label" data-i18n="nav_search"></span></a>
+      <a href="#" class="nav-item focusable" data-page="settings"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="label" data-i18n="nav_settings"></span></a>
+    </nav>
+    <div class="side-foot">
+      <button type="button" class="btn ghost full focusable logout-btn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="label" data-i18n="logout"></span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title" id="pageTitle"></div>
+      <div class="top-actions">
+        <div class="chip">4K</div>
+        <button type="button" class="lang-btn focusable" id="langBtn"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"/></svg></span><span data-i18n="lang_btn"></span></button>
+        <div class="clock" id="clock">00:00</div>
+        <button type="button" class="icon-btn focusable logout-btn" title="Logout"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span></button>
+        <div class="avatar" id="avatar">B</div>
       </div>
+    </header>
 
-      <nav class="nav" aria-label="القائمة الرئيسية">
-        <a href="#" class="nav-item focusable active">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 10.5 12 3l9 7.5"></path>
-              <path d="M5 10v10h14V10"></path>
-            </svg>
-          </span>
-          <span class="label">الرئيسية</span>
-        </a>
-
-        <a href="#" class="nav-item focusable">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="2" y="7" width="20" height="13" rx="2"></rect>
-              <path d="m8 2 4 4 4-4"></path>
-            </svg>
-          </span>
-          <span class="label">مباشر</span>
-        </a>
-
-        <a href="#" class="nav-item focusable">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-              <path d="M3 9h18"></path>
-              <path d="M8 4v5"></path>
-              <path d="M16 4v5"></path>
-            </svg>
-          </span>
-          <span class="label">أفلام</span>
-        </a>
-
-        <a href="#" class="nav-item focusable">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="4" y="7" width="16" height="13" rx="2"></rect>
-              <path d="M7 4h10"></path>
-              <path d="m9 12 3 3 3-3"></path>
-            </svg>
-          </span>
-          <span class="label">مسلسلات</span>
-        </a>
-
-        <a href="#" class="nav-item focusable">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"></path>
-            </svg>
-          </span>
-          <span class="label">المفضلة</span>
-        </a>
-
-        <a href="#" class="nav-item focusable">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m21 21-4.5-4.5"></path>
-            </svg>
-          </span>
-          <span class="label">بحث</span>
-        </a>
-
-        <a href="#" class="nav-item focusable">
-          <span class="icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 7h10"></path>
-              <path d="M18 7h2"></path>
-              <path d="M4 17h4"></path>
-              <path d="M12 17h8"></path>
-              <circle cx="16" cy="7" r="2"></circle>
-              <circle cx="10" cy="17" r="2"></circle>
-            </svg>
-          </span>
-          <span class="label">الإعدادات</span>
-        </a>
-      </nav>
-    </aside>
-
-    <!-- Main -->
-    <main class="main" id="main">
-      <header class="topbar">
-        <div class="page-title" id="pageTitle">الرئيسية</div>
-
-        <div class="top-actions">
-          <div class="chip">4K</div>
-          <div class="chip">عربي</div>
-          <div class="clock" id="clock">00:00</div>
-          <div class="avatar">N</div>
+    <section class="hero focusable" tabindex="0">
+      <div class="hero-content">
+        <div class="badge" data-i18n="hero_badge"></div>
+        <h1 data-i18n="hero_title"></h1>
+        <p data-i18n="hero_desc"></p>
+        <div class="hero-actions">
+          <button type="button" class="btn primary focusable">▶ <span data-i18n="btn_play"></span></button>
+          <button type="button" class="btn ghost focusable" data-i18n="btn_details"></button>
         </div>
-      </header>
+        <div class="meta"><span data-i18n="meta_live"></span><span data-i18n="meta_uhd"></span><span data-i18n="meta_audio"></span><span data-i18n="meta_subs"></span></div>
+      </div>
+    </section>
 
-      <!-- Hero -->
-      <section class="hero focusable" data-title="ليلة الأبطال" tabindex="0">
-        <div class="hero-content">
-          <div class="badge">الأكثر مشاهدة الآن</div>
-          <h1>ليلة الأبطال</h1>
-          <p>
-            استمتع بتجربة مشاهدة سينمائية فاخرة مع واجهة احترافية، جودة عالية، وتنقل سهل بالريموت.
-            هذا التصميم جاهز ليكون هوية تطبيقك الخاص على التلفزيون.
-          </p>
+    <section class="row">
+      <div class="row-head"><h2 data-i18n="row_continue"></h2><span class="row-link" data-i18n="row_all"></span></div>
+      <div class="cards">
+        <article class="card focusable" tabindex="0"><div class="poster p1"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="c1_title"></strong><span data-i18n="c1_sub"></span></div><div class="progress"><i style="width:35%"></i></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p2"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="c2_title"></strong><span data-i18n="c2_sub"></span></div><div class="progress"><i style="width:68%"></i></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p3"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="c3_title"></strong><span data-i18n="c3_sub"></span></div><div class="progress"><i style="width:12%"></i></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p4"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="c4_title"></strong><span data-i18n="c4_sub"></span></div><div class="progress"><i style="width:82%"></i></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p5"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="c5_title"></strong><span data-i18n="c5_sub"></span></div><div class="progress"><i style="width:54%"></i></div></article>
+      </div>
+    </section>
 
-          <div class="hero-actions">
-            <button class="btn primary focusable">▶ تشغيل الآن</button>
-            <button class="btn ghost focusable">التفاصيل</button>
-          </div>
+    <section class="row">
+      <div class="row-head"><h2 data-i18n="row_live"></h2><span class="row-link" data-i18n="row_all"></span></div>
+      <div class="cards">
+        <article class="channel focusable" tabindex="0"><div class="channel-logo c1">B1</div><div class="channel-meta"><strong data-i18n="ch1_name"></strong><span data-i18n="ch1_prog"></span><div class="epg"><i style="width:62%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
+        <article class="channel focusable" tabindex="0"><div class="channel-logo c2">BS</div><div class="channel-meta"><strong data-i18n="ch2_name"></strong><span data-i18n="ch2_prog"></span><div class="epg"><i style="width:41%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
+        <article class="channel focusable" tabindex="0"><div class="channel-logo c3">BN</div><div class="channel-meta"><strong data-i18n="ch3_name"></strong><span data-i18n="ch3_prog"></span><div class="epg"><i style="width:77%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
+        <article class="channel focusable" tabindex="0"><div class="channel-logo c4">BK</div><div class="channel-meta"><strong data-i18n="ch4_name"></strong><span data-i18n="ch4_prog"></span><div class="epg"><i style="width:29%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
+        <article class="channel focusable" tabindex="0"><div class="channel-logo c5">BC</div><div class="channel-meta"><strong data-i18n="ch5_name"></strong><span data-i18n="ch5_prog"></span><div class="epg"><i style="width:55%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
+      </div>
+    </section>
 
-          <div class="meta">
-            <span>مباشر</span>
-            <span>4K UHD</span>
-            <span>صوت محيطي</span>
-            <span>ترجمة</span>
-          </div>
-        </div>
-      </section>
+    <section class="row">
+      <div class="row-head"><h2 data-i18n="row_movies"></h2><span class="row-link" data-i18n="row_all"></span></div>
+      <div class="cards">
+        <article class="card focusable" tabindex="0"><div class="poster p6"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="m1_title"></strong><span data-i18n="m1_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p2"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="m2_title"></strong><span data-i18n="m2_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p3"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="m3_title"></strong><span data-i18n="m3_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p4"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="m4_title"></strong><span data-i18n="m4_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p1"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="m5_title"></strong><span data-i18n="m5_sub"></span></div></article>
+      </div>
+    </section>
 
-      <!-- Continue Watching -->
-      <section class="row">
-        <div class="row-head">
-          <h2>استكمل المشاهدة</h2>
-          <span class="row-link">عرض الكل</span>
-        </div>
+    <section class="row">
+      <div class="row-head"><h2 data-i18n="row_series"></h2><span class="row-link" data-i18n="row_all"></span></div>
+      <div class="cards">
+        <article class="card focusable" tabindex="0"><div class="poster p5"><span class="tag">S1</span></div><div class="card-info"><strong data-i18n="s1_title"></strong><span data-i18n="s1_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p6"><span class="tag">S2</span></div><div class="card-info"><strong data-i18n="s2_title"></strong><span data-i18n="s2_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p1"><span class="tag">S1</span></div><div class="card-info"><strong data-i18n="s3_title"></strong><span data-i18n="s3_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p3"><span class="tag">S3</span></div><div class="card-info"><strong data-i18n="s4_title"></strong><span data-i18n="s4_sub"></span></div></article>
+        <article class="card focusable" tabindex="0"><div class="poster p4"><span class="tag">S1</span></div><div class="card-info"><strong data-i18n="s5_title"></strong><span data-i18n="s5_sub"></span></div></article>
+      </div>
+    </section>
+  </main>
+</div>
 
-        <div class="cards">
-          <article class="card focusable" data-title="رحلة الصحراء" tabindex="0">
-            <div class="poster p1"><span class="tag">4K</span></div>
-            <div class="card-info">
-              <strong>رحلة الصحراء</strong>
-              <span>فيلم • 2026</span>
-            </div>
-            <div class="progress"><i style="width: 35%"></i></div>
-          </article>
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav">
+  <button type="button" class="nav-item focusable active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span class="label" data-i18n="nav_home"></span></button>
+  <button type="button" class="nav-item focusable" data-page="live"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg></span><span class="label" data-i18n="nav_live"></span></button>
+  <button type="button" class="nav-item focusable" data-page="movies"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M16 4v5"/></svg></span><span class="label" data-i18n="nav_movies"></span></button>
+  <button type="button" class="nav-item focusable" data-page="series"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/><path d="m9 12 3 3 3-3"/></svg></span><span class="label" data-i18n="nav_series"></span></button>
+  <button type="button" class="nav-item focusable" data-page="favs"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"/></svg></span><span class="label" data-i18n="nav_favs"></span></button>
+</nav>
 
-          <article class="card focusable" data-title="أسرار المدينة" tabindex="0">
-            <div class="poster p2"><span class="tag">HD</span></div>
-            <div class="card-info">
-              <strong>أسرار المدينة</strong>
-              <span>مسلسل • الحلقة 4</span>
-            </div>
-            <div class="progress"><i style="width: 68%"></i></div>
-          </article>
-
-          <article class="card focusable" data-title="قلب البحر" tabindex="0">
-            <div class="poster p3"><span class="tag">4K</span></div>
-            <div class="card-info">
-              <strong>قلب البحر</strong>
-              <span>فيلم • 2025</span>
-            </div>
-            <div class="progress"><i style="width: 12%"></i></div>
-          </article>
-
-          <article class="card focusable" data-title="السر الأخير" tabindex="0">
-            <div class="poster p4"><span class="tag">HD</span></div>
-            <div class="card-info">
-              <strong>السر الأخير</strong>
-              <span>مسلسل • الحلقة 9</span>
-            </div>
-            <div class="progress"><i style="width: 82%"></i></div>
-          </article>
-
-          <article class="card focusable" data-title="نقطة الصفر" tabindex="0">
-            <div class="poster p5"><span class="tag">4K</span></div>
-            <div class="card-info">
-              <strong>نقطة الصفر</strong>
-              <span>فيلم • 2026</span>
-            </div>
-            <div class="progress"><i style="width: 54%"></i></div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Live -->
-      <section class="row">
-        <div class="row-head">
-          <h2>قنوات مباشرة</h2>
-          <span class="row-link">عرض الكل</span>
-        </div>
-
-        <div class="cards">
-          <article class="channel focusable" data-title="نوفا الأولى" tabindex="0">
-            <div class="channel-logo c1">NOVA</div>
-            <div class="channel-meta">
-              <strong>نوفا الأولى</strong>
-              <span>البرنامج الحالي: سهرة الليلة</span>
-              <div class="epg"><i style="width: 62%"></i></div>
-            </div>
-            <div class="live">مباشر</div>
-          </article>
-
-          <article class="channel focusable" data-title="قناة الرياضة" tabindex="0">
-            <div class="channel-logo c2">SPORT</div>
-            <div class="channel-meta">
-              <strong>قناة الرياضة</strong>
-              <span>البرنامج الحالي: مباراة الأسبوع</span>
-              <div class="epg"><i style="width: 41%"></i></div>
-            </div>
-            <div class="live">مباشر</div>
-          </article>
-
-          <article class="channel focusable" data-title="قناة الأخبار" tabindex="0">
-            <div class="channel-logo c3">NEWS</div>
-            <div class="channel-meta">
-              <strong>قناة الأخبار</strong>
-              <span>البرنامج الحالي: نشرة المساء</span>
-              <div class="epg"><i style="width: 77%"></i></div>
-            </div>
-            <div class="live">مباشر</div>
-          </article>
-
-          <article class="channel focusable" data-title="قناة الأطفال" tabindex="0">
-            <div class="channel-logo c4">KIDS</div>
-            <div class="channel-meta">
-              <strong>قناة الأطفال</strong>
-              <span>البرنامج الحالي: مغامرات كرتونية</span>
-              <div class="epg"><i style="width: 29%"></i></div>
-            </div>
-            <div class="live">مباشر</div>
-          </article>
-
-          <article class="channel focusable" data-title="قناة الأفلام" tabindex="0">
-            <div class="channel-logo c5">CINEMA</div>
-            <div class="channel-meta">
-              <strong>قناة الأفلام</strong>
-              <span>البرنامج الحالي: فيلم السهرة</span>
-              <div class="epg"><i style="width: 55%"></i></div>
-            </div>
-            <div class="live">مباشر</div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Movies -->
-      <section class="row">
-        <div class="row-head">
-          <h2>أفلام مميزة</h2>
-          <span class="row-link">عرض الكل</span>
-        </div>
-
-        <div class="cards">
-          <article class="card focusable" data-title="ظلال الليل" tabindex="0">
-            <div class="poster p6"><span class="tag">4K</span></div>
-            <div class="card-info">
-              <strong>ظلال الليل</strong>
-              <span>أكشن • 2026</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="حافة الزمن" tabindex="0">
-            <div class="poster p2"><span class="tag">HD</span></div>
-            <div class="card-info">
-              <strong>حافة الزمن</strong>
-              <span>خيال علمي • 2026</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="نبض المدينة" tabindex="0">
-            <div class="poster p3"><span class="tag">4K</span></div>
-            <div class="card-info">
-              <strong>نبض المدينة</strong>
-              <span>دراما • 2025</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="عودة الضوء" tabindex="0">
-            <div class="poster p4"><span class="tag">HD</span></div>
-            <div class="card-info">
-              <strong>عودة الضوء</strong>
-              <span>مغامرات • 2026</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="طريق النجوم" tabindex="0">
-            <div class="poster p1"><span class="tag">4K</span></div>
-            <div class="card-info">
-              <strong>طريق النجوم</strong>
-              <span>سينما • 2026</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Series -->
-      <section class="row">
-        <div class="row-head">
-          <h2>مسلسلات شائعة</h2>
-          <span class="row-link">عرض الكل</span>
-        </div>
-
-        <div class="cards">
-          <article class="card focusable" data-title="الحي الشرقي" tabindex="0">
-            <div class="poster p5"><span class="tag">موسم 1</span></div>
-            <div class="card-info">
-              <strong>الحي الشرقي</strong>
-              <span>دراما • 12 حلقة</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="ملفات سرية" tabindex="0">
-            <div class="poster p6"><span class="tag">موسم 2</span></div>
-            <div class="card-info">
-              <strong>ملفات سرية</strong>
-              <span>تشويق • 10 حلقات</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="ليالي القاهرة" tabindex="0">
-            <div class="poster p1"><span class="tag">موسم 1</span></div>
-            <div class="card-info">
-              <strong>ليالي القاهرة</strong>
-              <span>اجتماعي • 15 حلقة</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="حكاية مصرية" tabindex="0">
-            <div class="poster p3"><span class="tag">موسم 3</span></div>
-            <div class="card-info">
-              <strong>حكاية مصرية</strong>
-              <span>عائلي • 20 حلقة</span>
-            </div>
-          </article>
-
-          <article class="card focusable" data-title="الطريق البعيد" tabindex="0">
-            <div class="poster p4"><span class="tag">موسم 1</span></div>
-            <div class="card-info">
-              <strong>الطريق البعيد</strong>
-              <span>مغامرات • 8 حلقات</span>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
+<!-- Player -->
+<div class="player" id="player" hidden>
+  <div class="player-bg"></div>
+  <div class="player-top">
+    <div class="player-title" id="playerTitle"></div>
+    <button type="button" class="close focusable" id="closePlayer">✕</button>
   </div>
-
-  <!-- Player Overlay -->
-  <div class="player" id="player" hidden>
-    <div class="player-bg"></div>
-
-    <div class="player-top">
-      <div class="player-title" id="playerTitle">تشغيل الآن</div>
-      <button class="close focusable" id="closePlayer" aria-label="إغلاق المشغل">✕</button>
-    </div>
-
-    <div class="player-center">
-      <div class="play-badge">▶</div>
-    </div>
-
-    <div class="player-bottom">
-      <div class="player-progress"><i id="playerProgress"></i></div>
-
-      <div class="player-controls">
-        <div class="group">
-          <button class="btn small ghost focusable">⏸ إيقاف مؤقت</button>
-          <button class="btn small ghost focusable">⏪ رجوع</button>
-          <button class="btn small ghost focusable">⏩ تقديم</button>
-        </div>
-
-        <div class="time" id="playerTime">00:00 / 01:20</div>
-
-        <div class="group">
-          <button class="btn small ghost focusable">الصوت</button>
-          <button class="btn small ghost focusable">الترجمة</button>
-          <button class="btn small ghost focusable">الجودة</button>
-        </div>
+  <div class="player-center"><div class="play-badge">▶</div></div>
+  <div class="player-bottom">
+    <div class="player-progress"><i id="playerProgress"></i></div>
+    <div class="player-controls">
+      <div class="group">
+        <button type="button" class="btn small ghost focusable">⏸ <span data-i18n="p_pause"></span></button>
+        <button type="button" class="btn small ghost focusable">⏪ <span data-i18n="p_back"></span></button>
+        <button type="button" class="btn small ghost focusable">⏩ <span data-i18n="p_fwd"></span></button>
+      </div>
+      <div class="time" id="playerTime">00:00 / 01:20</div>
+      <div class="group">
+        <button type="button" class="btn small ghost focusable" data-i18n="p_audio"></button>
+        <button type="button" class="btn small ghost focusable" data-i18n="p_subs"></button>
+        <button type="button" class="btn small ghost focusable" data-i18n="p_quality"></button>
       </div>
     </div>
   </div>
+</div>
 
-  <script>
-    const splash = document.getElementById("splash");
-    const player = document.getElementById("player");
-    const playerTitle = document.getElementById("playerTitle");
-    const playerProgress = document.getElementById("playerProgress");
-    const closePlayer = document.getElementById("closePlayer");
-    const clock = document.getElementById("clock");
-    const pageTitle = document.getElementById("pageTitle");
+<div class="toast" id="toast"></div>
 
-    let progress = 0;
-    let progressTimer = null;
-    let lastFocus = null;
+<script>
+/* ================= اللغة ================= */
+const I18N = {
+  ar: {
+    tagline:"مشغل تلفزيوني احترافي", lang_btn:"EN",
+    nav_home:"الرئيسية", nav_live:"مباشر", nav_movies:"أفلام", nav_series:"مسلسلات", nav_favs:"المفضلة", nav_search:"بحث", nav_settings:"الإعدادات",
+    hero_badge:"الأكثر مشاهدة الآن", hero_title:"ليلة الأبطال",
+    hero_desc:"استمتع بتجربة مشاهدة سينمائية فاخرة مع واجهة احترافية، جودة عالية، وتنقل سهل بالريموت أو اللمس. تصميم جاهز ليكون هوية تطبيقك الخاص على التلفزيون والموبايل.",
+    btn_play:"تشغيل الآن", btn_details:"التفاصيل", meta_live:"مباشر", meta_uhd:"4K UHD", meta_audio:"صوت محيطي", meta_subs:"ترجمة",
+    row_continue:"استكمل المشاهدة", row_live:"قنوات مباشرة", row_movies:"أفلام مميزة", row_series:"مسلسلات شائعة", row_all:"عرض الكل", live_now:"مباشر",
+    ch1_name:"بيبو الأولى", ch1_prog:"البرنامج الحالي: سهرة الليلة", ch2_name:"بيبو رياضة", ch2_prog:"البرنامج الحالي: مباراة الأسبوع",
+    ch3_name:"بيبو أخبار", ch3_prog:"البرنامج الحالي: نشرة المساء", ch4_name:"بيبو كيدز", ch4_prog:"البرنامج الحالي: مغامرات كرتونية",
+    ch5_name:"بيبو سينما", ch5_prog:"البرنامج الحالي: فيلم السهرة",
+    c1_title:"رحلة الصحراء", c1_sub:"فيلم • 2026", c2_title:"أسرار المدينة", c2_sub:"مسلسل • الحلقة 4", c3_title:"قلب البحر", c3_sub:"فيلم • 2025",
+    c4_title:"السر الأخير", c4_sub:"مسلسل • الحلقة 9", c5_title:"نقطة الصفر", c5_sub:"فيلم • 2026",
+    m1_title:"ظلال الليل", m1_sub:"أكشن • 2026", m2_title:"حافة الزمن", m2_sub:"خيال علمي • 2026", m3_title:"نبض المدينة", m3_sub:"دراما • 2025",
+    m4_title:"عودة الضوء", m4_sub:"مغامرات • 2026", m5_title:"طريق النجوم", m5_sub:"سينما • 2026",
+    s1_title:"الحي الشرقي", s1_sub:"دراما • 12 حلقة", s2_title:"ملفات سرية", s2_sub:"تشويق • 10 حلقات", s3_title:"ليالي القاهرة", s3_sub:"اجتماعي • 15 حلقة",
+    s4_title:"حكاية مصرية", s4_sub:"عائلي • 20 حلقة", s5_title:"الطريق البعيد", s5_sub:"مغامرات • 8 حلقات",
+    login_title:"تسجيل الدخول", login_sub:"أدخل بيانات اشتراكك لبدء المشاهدة", tab_xtream:"حساب Xtream", tab_m3u:"رابط M3U",
+    field_server:"رابط السيرفر", field_user:"اسم المستخدم", field_pass:"كلمة المرور", field_url:"رابط القائمة M3U", field_name:"اسم القائمة (اختياري)",
+    ph_server:"http://example.com:8080", ph_user:"username", ph_pass:"••••••••", ph_url:"http://example.com/playlist.m3u", ph_name:"My Playlist",
+    remember:"تذكر بياناتي", show_pass:"إظهار", hide_pass:"إخفاء", btn_login:"تسجيل الدخول", or_text:"أو", btn_demo:"دخول تجريبي",
+    login_hint:"بياناتك تُحفظ على جهازك فقط ولا تُرسل لأي خادم.", err_fill:"من فضلك أكمل الحقول المطلوبة",
+    toast_welcome:"تم تسجيل الدخول بنجاح", toast_logout:"تم تسجيل الخروج", logout:"تسجيل الخروج",
+    p_pause:"إيقاف مؤقت", p_back:"رجوع", p_fwd:"تقديم", p_audio:"الصوت", p_subs:"الترجمة", p_quality:"الجودة", p_default:"تشغيل الآن"
+  },
+  en: {
+    tagline:"Premium TV Player", lang_btn:"ع",
+    nav_home:"Home", nav_live:"Live TV", nav_movies:"Movies", nav_series:"Series", nav_favs:"Favorites", nav_search:"Search", nav_settings:"Settings",
+    hero_badge:"Most Watched Now", hero_title:"Heroes Night",
+    hero_desc:"Enjoy a premium cinematic experience with a professional interface, top quality, and easy navigation by remote or touch. A design ready to become your own TV and mobile app identity.",
+    btn_play:"Play Now", btn_details:"Details", meta_live:"LIVE", meta_uhd:"4K UHD", meta_audio:"Surround", meta_subs:"Subtitles",
+    row_continue:"Continue Watching", row_live:"Live Channels", row_movies:"Featured Movies", row_series:"Popular Series", row_all:"View All", live_now:"LIVE",
+    ch1_name:"Beboo One", ch1_prog:"Now: Night Show", ch2_name:"Beboo Sports", ch2_prog:"Now: Match of the Week",
+    ch3_name:"Beboo News", ch3_prog:"Now: Evening News", ch4_name:"Beboo Kids", ch4_prog:"Now: Cartoon Adventures",
+    ch5_name:"Beboo Cinema", ch5_prog:"Now: Movie Night",
+    c1_title:"Desert Journey", c1_sub:"Movie • 2026", c2_title:"City Secrets", c2_sub:"Series • Episode 4", c3_title:"Heart of the Sea", c3_sub:"Movie • 2025",
+    c4_title:"The Last Secret", c4_sub:"Series • Episode 9", c5_title:"Ground Zero", c5_sub:"Movie • 2026",
+    m1_title:"Night Shadows", m1_sub:"Action • 2026", m2_title:"Edge of Time", m2_sub:"Sci-Fi • 2026", m3_title:"City Pulse", m3_sub:"Drama • 2025",
+    m4_title:"Return of Light", m4_sub:"Adventure • 2026", m5_title:"Star Path", m5_sub:"Cinema • 2026",
+    s1_title:"East District", s1_sub:"Drama • 12 Episodes", s2_title:"Classified Files", s2_sub:"Thriller • 10 Episodes", s3_title:"Cairo Nights", s3_sub:"Social • 15 Episodes",
+    s4_title:"An Egyptian Tale", s4_sub:"Family • 20 Episodes", s5_title:"The Long Road", s5_sub:"Adventure • 8 Episodes",
+    login_title:"Sign In", login_sub:"Enter your subscription details to start watching", tab_xtream:"Xtream Account", tab_m3u:"M3U Playlist",
+    field_server:"Server URL", field_user:"Username", field_pass:"Password", field_url:"M3U Playlist URL", field_name:"Playlist Name (optional)",
+    ph_server:"http://example.com:8080", ph_user:"username", ph_pass:"••••••••", ph_url:"http://example.com/playlist.m3u", ph_name:"My Playlist",
+    remember:"Remember me", show_pass:"Show", hide_pass:"Hide", btn_login:"Sign In", or_text:"OR", btn_demo:"Try Demo",
+    login_hint:"Your data is stored on your device only and never sent to any server.", err_fill:"Please complete the required fields",
+    toast_welcome:"Signed in successfully", toast_logout:"Signed out", logout:"Sign Out",
+    p_pause:"Pause", p_back:"Back", p_fwd:"Forward", p_audio:"Audio", p_subs:"Subtitles", p_quality:"Quality", p_default:"Now Playing"
+  }
+};
 
-    // Make all .focusable elements focusable by keyboard
-    document.querySelectorAll(".focusable").forEach(el => {
-      if (!el.hasAttribute("tabindex")) {
-        el.setAttribute("tabindex", "0");
-      }
-    });
+let lang = localStorage.getItem("beboo_lang") || "ar";
+const t = k => (I18N[lang] && I18N[lang][k]) || k;
 
-    // Splash
-    setTimeout(() => {
-      splash.classList.add("hide");
-      document.querySelector(".nav-item")?.focus();
-    }, 1300);
+/* ================= عناصر ================= */
+const $ = s => document.querySelector(s);
+const splash=$("#splash"), loginScreen=$("#loginScreen"), loginForm=$("#loginForm"), loginCard=$(".login-card");
+const player=$("#player"), playerTitle=$("#playerTitle"), playerProgress=$("#playerProgress"), playerTime=$("#playerTime");
+const closePlayer=$("#closePlayer"), clock=$("#clock"), pageTitle=$("#pageTitle"), toastEl=$("#toast");
+const eyeBtn=$("#eyeBtn"), passInput=$("#passInput"), avatar=$("#avatar");
+let activeTab="xtream", progress=0, progressTimer=null, lastFocus=null, toastTimer=null;
 
-    setTimeout(() => {
-      splash.remove();
-    }, 2100);
+document.querySelectorAll(".focusable").forEach(el=>{ if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex","0"); });
 
-    // Clock
-    function updateClock() {
-      const now = new Date();
-      clock.textContent = now.toLocaleTimeString("ar-EG", {
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-    }
+/* ================= اللغة ================= */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  eyeBtn.textContent = t(passInput.type==="password" ? "show_pass" : "hide_pass");
+  const active = document.querySelector('.nav-item.active');
+  if(active) pageTitle.textContent = t("nav_"+active.dataset.page);
+}
+$("#langBtn").addEventListener("click", ()=>{
+  lang = lang==="ar" ? "en" : "ar";
+  localStorage.setItem("beboo_lang", lang);
+  applyLang();
+});
 
-    updateClock();
-    setInterval(updateClock, 1000);
+/* ================= الساعة ================= */
+function updateClock(){ clock.textContent = new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"}); }
+updateClock(); setInterval(updateClock,1000);
 
-    // Player
-    function openPlayer(title) {
-      lastFocus = document.activeElement;
-      playerTitle.textContent = title || "تشغيل الآن";
-      player.hidden = false;
-      document.body.style.overflow = "hidden";
+/* ================= توست ================= */
+function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2200); }
 
-      progress = 0;
-      playerProgress.style.width = "0%";
+/* ================= تسجيل الدخول ================= */
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click", ()=>{
+    activeTab = tab.dataset.tab;
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===tab));
+    document.querySelectorAll(".fields").forEach(p=>{ p.hidden = p.dataset.pane!==activeTab; });
+  });
+});
+eyeBtn.addEventListener("click", ()=>{
+  passInput.type = passInput.type==="password" ? "text" : "password";
+  eyeBtn.textContent = t(passInput.type==="password" ? "show_pass" : "hide_pass");
+});
+loginForm.addEventListener("submit", e=>{
+  e.preventDefault();
+  let ok=false, session={type:activeTab};
+  if(activeTab==="xtream"){
+    const s=$("#serverInput").value.trim(), u=$("#userInput").value.trim(), p=passInput.value.trim();
+    ok = !!(s&&u&&p); session={type:"xtream",server:s,user:u,pass:p};
+  } else {
+    const url=$("#m3uInput").value.trim();
+    ok = !!url; session={type:"m3u",url:url,name:$("#plistName").value.trim()};
+  }
+  if(!ok){ loginCard.classList.add("shake"); setTimeout(()=>loginCard.classList.remove("shake"),450); toast(t("err_fill")); return; }
+  if($("#rememberChk").checked) localStorage.setItem("beboo_session",JSON.stringify(session));
+  else sessionStorage.setItem("beboo_session",JSON.stringify(session));
+  enterApp(session);
+});
+$("#demoBtn").addEventListener("click", ()=>{
+  const session={type:"demo"};
+  sessionStorage.setItem("beboo_session",JSON.stringify(session));
+  enterApp(session);
+});
+function enterApp(session){
+  if(session && session.user) avatar.textContent = session.user[0].toUpperCase();
+  loginScreen.classList.add("hide");
+  toast(t("toast_welcome"));
+  setTimeout(()=>document.querySelector('.nav-item.active')?.focus(),300);
+}
+document.querySelectorAll(".logout-btn").forEach(b=>b.addEventListener("click", ()=>{
+  localStorage.removeItem("beboo_session"); sessionStorage.removeItem("beboo_session");
+  passInput.value=""; loginScreen.classList.remove("hide");
+  toast(t("toast_logout"));
+  setTimeout(()=>$("#userInput")?.focus(),300);
+}));
 
-      clearInterval(progressTimer);
-      progressTimer = setInterval(() => {
-        progress = (progress + 0.65) % 100;
-        playerProgress.style.width = progress + "%";
-      }, 220);
+/* ================= التنقل ================= */
+document.addEventListener("click", e=>{
+  const el = e.target.closest(".focusable");
+  if(!el) return;
+  if(!loginScreen.classList.contains("hide")){ if(!loginScreen.contains(el)) return; }
+  else if(!player.hidden){ if(!player.contains(el) || el.id==="closePlayer") return; }
 
-      setTimeout(() => closePlayer.focus(), 50);
-    }
+  if(el.classList.contains("nav-item")){
+    e.preventDefault();
+    const page = el.dataset.page;
+    document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.page===page));
+    pageTitle.textContent = t("nav_"+page);
+    return;
+  }
+  if(el.closest(".hero") && el.classList.contains("btn")){ openPlayer(t("hero_title")); return; }
+  if(el.matches(".card, .channel, .hero")){
+    openPlayer(el.querySelector("h1,strong")?.textContent || t("p_default"));
+  }
+});
 
-    function closePlayerOverlay() {
-      player.hidden = true;
-      clearInterval(progressTimer);
-      document.body.style.overflow = "";
+/* ================= المشغل ================= */
+function fmt(s){ const m=Math.floor(s/60), ss=Math.floor(s%60); return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0"); }
+function openPlayer(title){
+  lastFocus=document.activeElement;
+  playerTitle.textContent=title||t("p_default");
+  player.hidden=false; progress=0; playerProgress.style.width="0%";
+  clearInterval(progressTimer);
+  progressTimer=setInterval(()=>{ progress=(progress+0.65)%100; playerProgress.style.width=progress+"%"; playerTime.textContent=fmt(progress*0.8)+" / "+fmt(80); },220);
+  setTimeout(()=>closePlayer.focus(),50);
+}
+function closePlayerOverlay(){ player.hidden=true; clearInterval(progressTimer); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+closePlayer.addEventListener("click", closePlayerOverlay);
 
-      if (lastFocus && typeof lastFocus.focus === "function") {
-        lastFocus.focus();
-      }
-    }
+/* ================= الكيبورد (TV) ================= */
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape" && !player.hidden){ closePlayerOverlay(); return; }
+  const active=document.activeElement;
+  if((e.key==="Enter"||e.key===" ") && active && active.matches(".card,.channel,.hero") && player.hidden && loginScreen.classList.contains("hide")){
+    e.preventDefault(); active.click();
+  }
+  const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
+  if(map[e.key]){ e.preventDefault(); moveFocus(map[e.key]); }
+});
+function isVisible(el){ return el.getClientRects().length>0 && getComputedStyle(el).visibility!=="hidden"; }
+function getFocusables(){
+  let root;
+  if(!loginScreen.classList.contains("hide")) root=loginScreen;
+  else if(!player.hidden) root=player;
+  else root=document.body;
+  const sel = root===document.body ? ".app .focusable, .bottom-nav .focusable" : ".focusable";
+  return Array.from(root.querySelectorAll(sel)).filter(isVisible);
+}
+function moveFocus(dir){
+  const items=getFocusables(); if(!items.length) return;
+  const current=document.activeElement;
+  if(!current||!current.classList.contains("focusable")||!items.includes(current)){ items[0].focus(); return; }
+  const r0=current.getBoundingClientRect(), cx=r0.left+r0.width/2, cy=r0.top+r0.height/2;
+  let best=null,bestScore=Infinity;
+  for(const el of items){
+    if(el===current) continue;
+    const r=el.getBoundingClientRect(); if(!r.width||!r.height) continue;
+    const x=r.left+r.width/2, y=r.top+r.height/2;
+    let valid=false,primary=0,secondary=0;
+    if(dir==="left"){valid=x<cx;primary=cx-x;secondary=Math.abs(y-cy);}
+    if(dir==="right"){valid=x>cx;primary=x-cx;secondary=Math.abs(y-cy);}
+    if(dir==="up"){valid=y<cy;primary=cy-y;secondary=Math.abs(x-cx);}
+    if(dir==="down"){valid=y>cy;primary=y-cy;secondary=Math.abs(x-cx);}
+    if(!valid) continue;
+    const score=primary+secondary*2.1;
+    if(score<bestScore){bestScore=score;best=el;}
+  }
+  if(best) best.focus();
+}
 
-    closePlayer.addEventListener("click", closePlayerOverlay);
-
-    // Click behavior
-    document.addEventListener("click", (e) => {
-      const el = e.target.closest(".focusable");
-      if (!el) return;
-
-      if (!player.hidden) {
-        if (!player.contains(el)) return;
-        if (el.id === "closePlayer") return;
-        return;
-      }
-
-      if (el.classList.contains("nav-item")) {
-        e.preventDefault();
-        document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-        el.classList.add("active");
-        pageTitle.textContent = el.textContent.trim();
-        return;
-      }
-
-      if (el.closest(".hero") && el.classList.contains("btn")) {
-        openPlayer(el.closest(".hero").dataset.title || "عرض مميز");
-        return;
-      }
-
-      if (el.matches(".card, .channel, .hero")) {
-        const title =
-          el.dataset.title ||
-          el.querySelector("h1, strong")?.textContent ||
-          "تشغيل";
-        openPlayer(title);
-      }
-    });
-
-    // Keyboard behavior
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !player.hidden) {
-        closePlayerOverlay();
-        return;
-      }
-
-      const active = document.activeElement;
-
-      if (
-        (e.key === "Enter" || e.key === " ") &&
-        active &&
-        active.matches(".card, .channel, .hero") &&
-        player.hidden
-      ) {
-        e.preventDefault();
-        active.click();
-      }
-
-      const keyMap = {
-        ArrowLeft: "left",
-        ArrowRight: "right",
-        ArrowUp: "up",
-        ArrowDown: "down"
-      };
-
-      if (keyMap[e.key]) {
-        e.preventDefault();
-        moveFocus(keyMap[e.key]);
-      }
-    });
-
-    function isVisible(el) {
-      return (
-        el.getClientRects().length > 0 &&
-        getComputedStyle(el).visibility !== "hidden"
-      );
-    }
-
-    function getFocusables() {
-      const root = player.hidden ? document.querySelector(".app") : player;
-      return Array.from(root.querySelectorAll(".focusable")).filter(isVisible);
-    }
-
-    function moveFocus(direction) {
-      const items = getFocusables();
-      if (!items.length) return;
-
-      const current = document.activeElement;
-
-      if (!current || !current.classList.contains("focusable") || !items.includes(current)) {
-        items[0].focus();
-        return;
-      }
-
-      const rect = current.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-
-      let best = null;
-      let bestScore = Infinity;
-
-      for (const el of items) {
-        if (el === current) continue;
-
-        const r = el.getBoundingClientRect();
-        if (!r.width || !r.height) continue;
-
-        const x = r.left + r.width / 2;
-        const y = r.top + r.height / 2;
-
-        let valid = false;
-        let primary = 0;
-        let secondary = 0;
-
-        if (direction === "left") {
-          valid = x < cx;
-          primary = cx - x;
-          secondary = Math.abs(y - cy);
-        }
-
-        if (direction === "right") {
-          valid = x > cx;
-          primary = x - cx;
-          secondary = Math.abs(y - cy);
-        }
-
-        if (direction === "up") {
-          valid = y < cy;
-          primary = cy - y;
-          secondary = Math.abs(x - cx);
-        }
-
-        if (direction === "down") {
-          valid = y > cy;
-          primary = y - cy;
-          secondary = Math.abs(x - cx);
-        }
-
-        if (!valid) continue;
-
-        const score = primary + secondary * 2.1;
-
-        if (score < bestScore) {
-          bestScore = score;
-          best = el;
-        }
-      }
-
-      if (best) best.focus();
-    }
-  </script>
+/* ================= البداية ================= */
+applyLang();
+const saved = localStorage.getItem("beboo_session") || sessionStorage.getItem("beboo_session");
+if(saved){ loginScreen.classList.add("hide"); const s=JSON.parse(saved); if(s.user) avatar.textContent=s.user[0].toUpperCase(); }
+setTimeout(()=>{ splash.classList.add("hide"); if(loginScreen.classList.contains("hide")) document.querySelector(".nav-item.active")?.focus(); else $("#serverInput")?.focus(); },1300);
+setTimeout(()=>splash.remove(),2100);
+</script>
 </body>
 </html>
