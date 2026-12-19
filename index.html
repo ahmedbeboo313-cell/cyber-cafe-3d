@@ -1,618 +1,776 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="aurora">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#05070c" />
-<title>Beboo Play | مشغل تلفزيوني احترافي</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#060a13"/>
+<title>Streamora | مشغل تلفزيوني احترافي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <style>
-:root{
-  --bg:#05070c; --surface:rgba(255,255,255,.05); --card:#0e1420; --text:#f8fafc;
-  --muted:#94a3b8; --gold:#e8b04b; --gold-2:#ffd58a; --line:rgba(255,255,255,.08);
-  --danger:#ef4444; --shadow:0 20px 60px rgba(0,0,0,.45);
-}
+:root{--bg:#060a13;--card:#0d1424;--surface:rgba(255,255,255,.05);--text:#f8fafc;--muted:#94a3b8;--line:rgba(255,255,255,.08);
+--acc1:#22d3ee;--acc2:#818cf8;--acc3:#f472b6;--ink:#071018;--shadow:0 20px 60px rgba(0,0,0,.45)}
+[data-theme="gold"]{--acc1:#e8b04b;--acc2:#f59e0b;--acc3:#fbbf24}
+[data-theme="emerald"]{--acc1:#34d399;--acc2:#0ea5e9;--acc3:#a7f3d0}
+[data-theme="sunset"]{--acc1:#fb7185;--acc2:#f59e0b;--acc3:#fda4af}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:"Cairo",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
-body::before{content:"";position:fixed;inset:0;background:
-  radial-gradient(circle at 85% 12%,rgba(232,176,75,.12),transparent 22%),
-  radial-gradient(circle at 12% 88%,rgba(37,99,235,.12),transparent 24%);pointer-events:none;z-index:0}
-button,a{font-family:inherit;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:"Cairo",Tahoma,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+button,a,input{font-family:inherit;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 .icon{width:24px;height:24px;flex:0 0 auto}
 .icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- Splash ---------- */
-.splash{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:
-  radial-gradient(circle at 50% 30%,rgba(232,176,75,.12),transparent 25%),var(--bg);transition:opacity .55s ease}
+/* ===== خلفية متحركة ===== */
+.bg-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.38;mix-blend-mode:screen}
+.orb1{width:520px;height:520px;top:-12%;inset-inline-start:-8%;background:radial-gradient(circle at 35% 35%,var(--acc1),transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
+.orb2{width:560px;height:560px;bottom:-18%;inset-inline-end:-10%;background:radial-gradient(circle at 40% 40%,var(--acc2),transparent 62%);animation:drift2 27s ease-in-out infinite alternate}
+.orb3{width:380px;height:380px;top:38%;inset-inline-start:42%;background:radial-gradient(circle at 45% 45%,var(--acc3),transparent 60%);opacity:.22;animation:drift3 31s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(90px,70px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-110px,-60px) scale(1.1)}}
+@keyframes drift3{to{transform:translate(-70px,90px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.orb,.hero::after{animation:none!important}}
+
+/* ===== Splash ===== */
+.splash{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(4,7,13,.9);transition:opacity .55s}
 .splash.hide{opacity:0;pointer-events:none}
-.splash-card{display:grid;place-items:center;gap:16px;text-align:center}
-.splash-logo{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;font-size:44px;font-weight:900;color:#151005;
-  background:linear-gradient(135deg,var(--gold),#b97f1d);box-shadow:0 24px 70px rgba(232,176,75,.24)}
+.splash-card{display:grid;place-items:center;gap:14px;text-align:center}
+.splash-logo{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;font-size:46px;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--acc1),var(--acc2));box-shadow:0 24px 70px color-mix(in srgb,var(--acc1) 30%,transparent)}
 .splash-title{font-size:42px;font-weight:900}
-.splash-title span{color:var(--gold)}
-.splash-sub{color:var(--muted);font-size:17px;font-weight:700}
-.spinner{width:50px;height:50px;border-radius:50%;border:3px solid rgba(232,176,75,.18);border-top-color:var(--gold);animation:spin .9s linear infinite;margin-top:8px}
+.splash-title span{background:linear-gradient(90deg,var(--acc1),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.splash-sub{color:var(--muted);font-weight:700}
+.spinner{width:48px;height:48px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--acc1);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- Login ---------- */
-.login{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:18px;transition:opacity .45s ease;
-  background:radial-gradient(circle at 80% 15%,rgba(232,176,75,.10),transparent 26%),
-             radial-gradient(circle at 15% 85%,rgba(37,99,235,.10),transparent 24%),rgba(4,6,11,.96)}
+/* ===== Login ===== */
+.login{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:16px;background:rgba(4,7,13,.72);backdrop-filter:blur(6px);transition:opacity .45s}
 .login.hide{opacity:0;pointer-events:none}
-.login-card{width:min(460px,94vw);max-height:92vh;overflow:auto;padding:30px 26px;border-radius:30px;border:1px solid var(--line);
-  background:rgba(10,14,22,.78);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:grid;gap:14px}
-.login-card.shake{animation:shake .4s ease}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.login-brand{display:flex;align-items:center;gap:12px;justify-content:center}
-.brand-logo{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px;font-weight:900;color:#171104;
-  background:linear-gradient(135deg,var(--gold),#bb8120);box-shadow:0 14px 34px rgba(232,176,75,.2)}
-.brand-text{font-size:27px;font-weight:900;line-height:1}
-.brand-text span{color:var(--gold)}
-.login-card h2{text-align:center;font-size:26px;font-weight:900}
-.login-sub{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margin-top:-6px}
+.login-card{width:min(470px,94vw);max-height:92vh;overflow:auto;padding:28px 24px;border-radius:30px;border:1px solid var(--line);background:rgba(10,15,26,.82);backdrop-filter:blur(18px);box-shadow:var(--shadow);display:grid;gap:13px}
+.login-card.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.login-brand{display:flex;align-items:center;justify-content:center;gap:12px}
+.brand-logo{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--acc1),var(--acc2))}
+.brand-text{font-size:26px;font-weight:900}
+.brand-text span{background:linear-gradient(90deg,var(--acc1),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.login-card h2{text-align:center;font-size:25px;font-weight:900}
+.login-sub{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margin-top:-5px}
 .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px}
-.tab{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:11px 8px;border-radius:12px;cursor:pointer;transition:.2s}
-.tab.active{background:linear-gradient(135deg,var(--gold),#c4881f);color:#171104;font-weight:900}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:14px;padding:11px 6px;border-radius:12px;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--ink);font-weight:900}
 .fields{display:grid;gap:12px}
 .field{display:grid;gap:7px}
 .field>span{font-size:13px;color:var(--muted);font-weight:800}
-.field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);font-size:15px;font-family:inherit}
-.field input:focus{outline:none;border-color:rgba(232,176,75,.7);box-shadow:0 0 0 3px rgba(232,176,75,.15)}
+.field input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);font-size:15px}
+.field input:focus{outline:none;border-color:var(--acc1);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc1) 18%,transparent)}
 .field input[type=url]{direction:ltr;text-align:left}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-inline-end:92px}
-.eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--gold);font-size:12px;font-weight:900;cursor:pointer;padding:6px}
+.eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--acc1);font-size:12px;font-weight:900;cursor:pointer;padding:6px}
 .remember{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
 .remember input{display:none}
-.remember .box{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;transition:.2s}
-.remember .box::after{content:"✓";color:#171104;font-weight:900;font-size:13px;opacity:0}
-.remember input:checked+.box{background:var(--gold);border-color:var(--gold)}
+.remember .box{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center}
+.remember .box::after{content:"✓";color:var(--ink);font-weight:900;font-size:13px;opacity:0}
+.remember input:checked+.box{background:var(--acc1);border-color:var(--acc1)}
 .remember input:checked+.box::after{opacity:1}
+.login-err{display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#fca5a5;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800}
+.login-err.show{display:block}
 .divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:800}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 .login-hint{font-size:12px;color:var(--muted);text-align:center;font-weight:700}
 
-/* ---------- Buttons ---------- */
-.btn{border:0;border-radius:18px;padding:14px 24px;font-size:19px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:10px;justify-content:center;
-  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
-.btn.primary{background:linear-gradient(135deg,var(--gold),#c4881f);color:#191203;box-shadow:0 16px 35px rgba(232,176,75,.22)}
+/* ===== أزرار ===== */
+.btn{border:0;border-radius:18px;padding:14px 24px;font-size:18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:10px;justify-content:center;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+.btn.primary{background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--ink);box-shadow:0 16px 35px color-mix(in srgb,var(--acc1) 25%,transparent)}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
-.btn.small{padding:11px 16px;font-size:15px;border-radius:15px}
+.btn.small{padding:10px 15px;font-size:15px;border-radius:14px}
 .btn.full{width:100%}
 
-/* ---------- App layout ---------- */
-.app{position:relative;z-index:1;display:grid;grid-template-columns:290px 1fr;height:100vh}
-.sidebar{display:flex;flex-direction:column;padding:24px 16px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border-inline-end:1px solid var(--line);overflow:auto}
-.brand{display:flex;align-items:center;gap:13px;margin-bottom:28px;padding-inline:6px}
-.nav{display:grid;gap:9px}
-.nav-item{display:flex;align-items:center;gap:14px;width:100%;padding:14px 15px;border-radius:18px;color:var(--muted);text-decoration:none;font-weight:800;font-size:17px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:start}
-.nav-item.active{color:var(--text);background:rgba(232,176,75,.10);border-color:rgba(232,176,75,.22)}
-.side-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
-.main{overflow-y:auto;padding:24px 30px 40px;scroll-behavior:smooth}
+/* ===== الهيكل ===== */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:280px 1fr;height:100vh}
+.sidebar{display:flex;flex-direction:column;padding:22px 14px;background:rgba(8,12,22,.55);backdrop-filter:blur(10px);border-inline-end:1px solid var(--line);overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-inline:6px}
+.nav{display:grid;gap:8px}
+.nav-item{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;border-radius:18px;color:var(--muted);text-decoration:none;font-weight:800;font-size:16px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:start}
+.nav-item.active{color:var(--text);background:color-mix(in srgb,var(--acc1) 12%,transparent);border-color:color-mix(in srgb,var(--acc1) 25%,transparent)}
+.side-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.main{overflow-y:auto;padding:22px 28px 40px;scroll-behavior:smooth}
 .main::-webkit-scrollbar,.cards::-webkit-scrollbar{width:8px;height:8px}
-.main::-webkit-scrollbar-thumb,.cards::-webkit-scrollbar-thumb{background:rgba(232,176,75,.22);border-radius:999px}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;
-  background:linear-gradient(to bottom,rgba(5,7,12,.98) 55%,rgba(5,7,12,0))}
-.page-title{font-size:32px;font-weight:900}
-.top-actions{display:flex;align-items:center;gap:10px}
-.chip{padding:9px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800}
-.clock{min-width:82px;text-align:center;padding:9px 13px;border-radius:999px;background:rgba(232,176,75,.08);border:1px solid rgba(232,176,75,.16);color:var(--gold-2);font-weight:900;font-size:14px}
-.lang-btn,.icon-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:900;font-size:14px;cursor:pointer}
-.icon-btn{padding:9px;width:42px;height:42px;color:var(--muted)}
-.avatar{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:900;color:#171104;background:linear-gradient(135deg,var(--gold),#bc821f)}
+.main::-webkit-scrollbar-thumb,.cards::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--acc1) 30%,transparent);border-radius:99px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;background:linear-gradient(to bottom,rgba(6,10,19,.97) 55%,rgba(6,10,19,0))}
+.page-title{font-size:30px;font-weight:900}
+.top-actions{display:flex;align-items:center;gap:9px}
+.chip{padding:8px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}
+.clock{padding:8px 12px;border-radius:99px;background:color-mix(in srgb,var(--acc1) 10%,transparent);border:1px solid color-mix(in srgb,var(--acc1) 20%,transparent);color:var(--acc1);font-weight:900;font-size:13px}
+.icon-btn,.lang-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:900;font-size:13px;cursor:pointer}
+.icon-btn{width:41px;height:41px;padding:0;color:var(--muted)}
+.avatar{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--acc1),var(--acc2))}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:400px;border-radius:36px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:38px;margin-bottom:28px;
-  background:linear-gradient(120deg,rgba(8,12,22,.94),rgba(17,24,39,.9) 40%,rgba(45,31,8,.72) 100%),
-  radial-gradient(circle at 78% 18%,rgba(232,176,75,.34),transparent 26%),
-  radial-gradient(circle at 18% 82%,rgba(37,99,235,.22),transparent 24%),#090d16;
-  animation:fadeUp .55s ease backwards}
+/* ===== Hero ===== */
+.hero{position:relative;min-height:390px;border-radius:34px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:36px;margin-bottom:26px;background:linear-gradient(120deg,rgba(8,13,24,.92),rgba(15,22,40,.88) 45%,color-mix(in srgb,var(--acc2) 22%,transparent)),#0a0f1c;animation:fadeUp .55s ease backwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 48%,transparent 62%);background-size:220% 100%;animation:sheen 6s linear infinite;pointer-events:none}
+@keyframes sheen{from{background-position:180% 0}to{background-position:-80% 0}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-content{position:relative;max-width:760px;display:grid;gap:14px}
-.badge{width:fit-content;padding:8px 14px;border-radius:999px;background:rgba(232,176,75,.14);border:1px solid rgba(232,176,75,.28);color:var(--gold-2);font-size:13px;font-weight:900}
-.hero h1{font-size:64px;line-height:1.05;font-weight:900}
-.hero p{max-width:680px;color:#cbd5e1;font-size:20px;line-height:1.75;font-weight:600}
-.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:4px}
-.meta{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:14px;font-weight:800}
+.hero-content{position:relative;z-index:2;max-width:760px;display:grid;gap:13px}
+.badge{width:fit-content;padding:7px 13px;border-radius:99px;background:color-mix(in srgb,var(--acc1) 15%,transparent);border:1px solid color-mix(in srgb,var(--acc1) 30%,transparent);color:var(--acc1);font-size:12px;font-weight:900}
+.hero h1{font-size:60px;line-height:1.05;font-weight:900}
+.hero p{color:#cbd5e1;font-size:19px;line-height:1.75;font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:13px;font-weight:800}
 
-/* ---------- Rows & cards ---------- */
-.row{margin-bottom:28px;animation:fadeUp .55s ease backwards}
-.row-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
-.row-head h2{font-size:26px;font-weight:900;padding-inline-start:12px;border-inline-start:4px solid var(--gold);border-radius:4px}
-.row-link{color:var(--gold);font-size:14px;font-weight:900}
-.cards{display:flex;gap:17px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
-.card,.channel{scroll-snap-align:start;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015)),var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 30px rgba(0,0,0,.24);position:relative}
-.card{min-width:220px;overflow:hidden}
-.poster{height:300px;position:relative}
-.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,12,.78),transparent 42%)}
-.tag{position:absolute;top:12px;inset-inline-start:12px;z-index:2;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:900}
-.p1{background:linear-gradient(135deg,#7c3aed,#2563eb)}.p2{background:linear-gradient(135deg,#b45309,#ef4444)}
-.p3{background:linear-gradient(135deg,#065f46,#22c55e)}.p4{background:linear-gradient(135deg,#111827,#64748b)}
-.p5{background:linear-gradient(135deg,#7f1d1d,#f59e0b)}.p6{background:linear-gradient(135deg,#1d4ed8,#06b6d4)}
-.card-info{padding:15px 15px 12px;display:grid;gap:5px}
-.card-info strong{font-size:17px;font-weight:900}
-.card-info span{color:var(--muted);font-size:13px;font-weight:700}
-.progress{height:5px;margin:0 15px 16px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
-.channel{min-width:340px;display:flex;align-items:center;gap:15px;padding:17px}
-.channel-logo{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;flex:0 0 auto;box-shadow:0 12px 28px rgba(0,0,0,.25)}
-.c1{background:linear-gradient(135deg,#e8b04b,#9a6206)}.c2{background:linear-gradient(135deg,#2563eb,#0ea5e9)}
-.c3{background:linear-gradient(135deg,#ef4444,#b91c1c)}.c4{background:linear-gradient(135deg,#22c55e,#059669)}
-.c5{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
-.channel-meta{flex:1;display:grid;gap:7px}
-.channel-meta strong{font-size:19px;font-weight:900}
-.channel-meta span{color:var(--muted);font-size:13px;font-weight:700}
-.epg{height:5px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}
-.epg i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
-.live{padding:8px 12px;border-radius:999px;background:rgba(239,68,68,.13);color:#fca5a5;border:1px solid rgba(239,68,68,.25);font-size:12px;font-weight:900}
+/* ===== صفوف وشبكات ===== */
+.row{margin-bottom:26px;animation:fadeUp .55s ease backwards}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.row-head h2{font-size:24px;font-weight:900;padding-inline-start:11px;border-inline-start:4px solid var(--acc1);border-radius:4px}
+.cards{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.card,.channel{scroll-snap-align:start;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015)),var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.24);position:relative}
+.card{min-width:200px;overflow:hidden}
+.grid .card{min-width:0}
+.poster{height:280px;position:relative;overflow:hidden}
+.grid .poster{height:230px}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,14,.8),transparent 45%)}
+.ph-letter{position:absolute;inset:0;display:grid;place-items:center;font-size:56px;font-weight:900;color:rgba(255,255,255,.5)}
+.tag{position:absolute;top:10px;inset-inline-start:10px;z-index:3;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:11px;font-weight:900}
+.fav-btn{position:absolute;top:8px;inset-inline-end:8px;z-index:3;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--muted);font-size:16px;cursor:pointer}
+.fav-btn.on{color:#fbbf24;border-color:rgba(251,191,36,.4)}
+.g1{background:linear-gradient(135deg,#7c3aed,#2563eb)}.g2{background:linear-gradient(135deg,#b45309,#ef4444)}
+.g3{background:linear-gradient(135deg,#065f46,#22c55e)}.g4{background:linear-gradient(135deg,#111827,#64748b)}
+.g5{background:linear-gradient(135deg,#7f1d1d,#f59e0b)}.g6{background:linear-gradient(135deg,#1d4ed8,#06b6d4)}
+.card-info{padding:13px 14px 11px;display:grid;gap:4px}
+.card-info strong{font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-info span{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:5px;margin:0 14px 14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc1),var(--acc2))}
+.channel{min-width:320px;display:flex;align-items:center;gap:14px;padding:15px}
+.channel-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.channel-list .channel{min-width:0}
+.channel-logo{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;flex:0 0 auto;overflow:hidden;background:linear-gradient(135deg,var(--acc1),var(--acc2))}
+.channel-logo img{width:100%;height:100%;object-fit:contain;background:#0b1120}
+.channel-meta{flex:1;display:grid;gap:6px;min-width:0}
+.channel-meta strong{font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.channel-meta span{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live{padding:7px 11px;border-radius:99px;background:rgba(239,68,68,.13);color:#fca5a5;border:1px solid rgba(239,68,68,.25);font-size:11px;font-weight:900}
+.live-wrap{display:grid;grid-template-columns:240px 1fr;gap:16px}
+.cat-list{display:grid;gap:8px;align-content:start;max-height:70vh;overflow:auto}
+.cat-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:14px;padding:11px 13px;font-weight:800;font-size:14px;cursor:pointer;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-btn.active{background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--ink);border-color:transparent;font-weight:900}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);font-weight:800;font-size:16px;display:grid;gap:10px;justify-items:center}
+.empty .icon{width:44px;height:44px;opacity:.6}
+.skel{border-radius:24px;background:linear-gradient(90deg,#0d1424 25%,#182440 50%,#0d1424 75%);background-size:200% 100%;animation:sh 1.2s infinite;min-height:230px}
+@keyframes sh{to{background-position:-200% 0}}
+.search-box{position:relative;margin-bottom:16px}
+.search-box input{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 18px;color:var(--text);font-size:16px}
+.search-box input:focus{outline:none;border-color:var(--acc1)}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;gap:14px;margin-bottom:16px}
+.set-card h3{font-size:18px;font-weight:900}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.set-row .lbl{color:var(--muted);font-weight:800;font-size:14px}
+.swatches{display:flex;gap:10px}
+.swatch{width:40px;height:40px;border-radius:14px;border:2px solid transparent;cursor:pointer}
+.swatch.active{border-color:#fff}
+.sw-aurora{background:linear-gradient(135deg,#22d3ee,#818cf8)}.sw-gold{background:linear-gradient(135deg,#e8b04b,#f59e0b)}
+.sw-emerald{background:linear-gradient(135deg,#34d399,#0ea5e9)}.sw-sunset{background:linear-gradient(135deg,#fb7185,#f59e0b)}
 
-/* ---------- Player ---------- */
-.player{position:fixed;inset:0;z-index:1000;background:#000;display:grid;grid-template-rows:auto 1fr auto}
-.player[hidden]{display:none}
-.player-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(232,176,75,.16),transparent 24%),
-  radial-gradient(circle at 15% 85%,rgba(37,99,235,.12),transparent 22%),linear-gradient(135deg,#04060b,#0a101c 48%,#191203);animation:glow 5s ease-in-out infinite}
-@keyframes glow{0%,100%{opacity:.88}50%{opacity:1}}
-.player-top,.player-center,.player-bottom{position:relative;z-index:2}
-.player-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px}
-.player-title{font-size:28px;font-weight:900}
-.close{width:54px;height:54px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:24px;cursor:pointer}
-.player-center{display:grid;place-items:center}
-.play-badge{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:42px;color:var(--gold-2);background:rgba(232,176,75,.12);border:1px solid rgba(232,176,75,.28)}
-.player-bottom{padding:24px 26px 30px;display:grid;gap:16px}
-.player-progress{height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.10)}
-.player-progress i{display:block;width:0%;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .25s linear}
-.player-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.player-controls .group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.time{color:var(--muted);font-weight:900;font-size:15px;min-width:110px;text-align:center}
+/* ===== المشغل ===== */
+.player{position:fixed;inset:0;z-index:1000;background:#000;display:grid;grid-template-rows:1fr auto}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.p-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px;background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent)}
+.p-title{font-size:24px;font-weight:900;display:flex;align-items:center;gap:10px}
+.p-live{padding:6px 10px;border-radius:99px;background:rgba(239,68,68,.2);color:#fca5a5;font-size:11px;font-weight:900;border:1px solid rgba(239,68,68,.35)}
+.p-close{width:50px;height:50px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.p-center{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.p-spin{width:64px;height:64px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--acc1);animation:spin .9s linear infinite}
+.p-note{margin-top:14px;color:var(--muted);font-weight:800}
+.p-err{display:none;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);color:#fca5a5;padding:12px 18px;border-radius:14px;font-weight:800}
+.p-err.show{display:block}
+.p-bottom{position:relative;z-index:3;padding:18px 22px 26px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);display:grid;gap:12px}
+#seek{width:100%;accent-color:var(--acc1);height:6px;cursor:pointer}
+.p-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.p-controls .group{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.time{color:#cbd5e1;font-weight:900;font-size:14px}
 
-/* ---------- Bottom nav (mobile) ---------- */
-.bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:60;display:none;background:rgba(6,9,15,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.bottom-nav .nav-item{flex:1;flex-direction:column;gap:4px;font-size:10px;padding:8px 2px;border-radius:14px;justify-content:center}
-.bottom-nav .icon{width:22px;height:22px}
+/* ===== مودال الحلقات ===== */
+.modal{position:fixed;inset:0;z-index:1100;background:rgba(3,6,11,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}
+.modal-card{width:min(680px,94vw);max-height:82vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:grid;gap:12px}
+.modal-card h3{font-size:22px;font-weight:900}
+.ep-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;padding:12px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.ep-btn:hover,.ep-btn:focus{border-color:var(--acc1)}
 
-/* ---------- Toast ---------- */
-.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,14px);z-index:1300;background:rgba(14,20,32,.95);border:1px solid rgba(232,176,75,.35);color:var(--text);padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+/* ===== تنقل سفلي + توست ===== */
+.bottom-nav{position:fixed;bottom:0;inset-inline:0;z-index:60;display:none;background:rgba(6,10,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.bottom-nav .nav-item{flex:1;flex-direction:column;gap:3px;font-size:10px;padding:7px 2px;border-radius:14px;justify-content:center}
+.bottom-nav .icon{width:21px;height:21px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,14px);z-index:1300;background:rgba(13,20,36,.96);border:1px solid color-mix(in srgb,var(--acc1) 40%,transparent);padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- Focus system (TV) ---------- */
-.focusable{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease,color .18s ease}
-.focusable:focus,.focusable:focus-visible{outline:none;position:relative;z-index:6;border-color:rgba(232,176,75,.85)!important;
-  box-shadow:0 0 0 3px rgba(232,176,75,.24),0 22px 55px rgba(0,0,0,.48)}
-.card.focusable:focus,.channel.focusable:focus{transform:translateY(-5px) scale(1.035)}
-.hero.focusable:focus{transform:scale(1.007)}
-.nav-item.focusable:focus,.btn.focusable:focus,.close.focusable:focus,.tab.focusable:focus,.lang-btn.focusable:focus,.icon-btn.focusable:focus{transform:scale(1.03)}
-input.focusable:focus,.eye.focusable:focus{transform:none}
+/* ===== تركيز التلفزيون ===== */
+.focusable{transition:transform .18s,box-shadow .18s,border-color .18s,background .18s,color .18s}
+.focusable:focus,.focusable:focus-visible{outline:2px solid var(--acc1);outline-offset:2px;position:relative;z-index:6;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc1) 22%,transparent),0 22px 55px rgba(0,0,0,.5)}
+.card.focusable:focus,.channel.focusable:focus{transform:translateY(-5px) scale(1.03)}
+.hero.focusable:focus{transform:scale(1.006)}
+input.focusable:focus{transform:none}
 
-/* ---------- Responsive ---------- */
+/* ===== استجابة ===== */
 @media (max-width:1199px){
-  .app{grid-template-columns:92px 1fr}
-  .brand-text,.nav-item .label,.side-foot .label{display:none}
-  .brand{justify-content:center}
-  .nav-item{justify-content:center;padding:15px 10px}
-  .side-foot .btn{padding:12px}
-  .main{padding:20px}
-  .hero h1{font-size:44px}.hero p{font-size:17px}
+ .app{grid-template-columns:88px 1fr}
+ .brand-text,.nav-item .label,.side-foot .label{display:none}
+ .brand,.nav-item{justify-content:center}
+ .nav-item{padding:14px 8px}
+ .live-wrap{grid-template-columns:190px 1fr}
+ .hero h1{font-size:42px}
 }
 @media (max-width:767px){
-  .app{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .bottom-nav{display:flex}
-  .main{padding:16px 16px 96px}
-  .page-title{font-size:22px}
-  .hero{min-height:320px;padding:22px;border-radius:26px}
-  .hero h1{font-size:33px}.hero p{font-size:15px}
-  .btn{font-size:16px;padding:12px 18px}
-  .row-head h2{font-size:20px}.row-link{font-size:12px}
-  .cards{gap:12px}
-  .card{min-width:150px}.poster{height:205px}
-  .card-info strong{font-size:14px}.card-info span{font-size:11px}
-  .channel{min-width:250px;padding:13px}.channel-logo{width:52px;height:52px;font-size:12px}
-  .channel-meta strong{font-size:16px}
-  .login-card{padding:24px 18px}
+ .app{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .bottom-nav{display:flex}
+ .main{padding:14px 14px 92px}
+ .page-title{font-size:21px}
+ .hero{min-height:300px;padding:20px;border-radius:26px}
+ .hero h1{font-size:31px}.hero p{font-size:14px}
+ .btn{font-size:15px;padding:12px 17px}
+ .row-head h2{font-size:19px}
+ .cards{gap:11px}
+ .card{min-width:146px}.poster{height:200px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+ .grid .poster{height:168px}
+ .live-wrap{grid-template-columns:1fr}
+ .cat-list{max-height:none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;grid-template-columns:none}
+ .channel{min-width:0}
+ .chip{display:none}
 }
-@media (max-width:520px){.chip{display:none}}
 </style>
 </head>
 <body>
 
-<!-- Splash -->
-<div class="splash" id="splash">
-  <div class="splash-card">
-    <div class="splash-logo">B</div>
-    <div class="splash-title">Beboo <span>Play</span></div>
-    <div class="splash-sub" data-i18n="tagline"></div>
-    <div class="spinner"></div>
-  </div>
-</div>
+<div class="bg-fx"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 
-<!-- Login -->
+<div class="splash" id="splash"><div class="splash-card">
+  <div class="splash-logo">S</div>
+  <div class="splash-title">Stream<span>ora</span></div>
+  <div class="splash-sub" data-i18n="tagline"></div>
+  <div class="spinner"></div>
+</div></div>
+
 <div class="login" id="loginScreen">
-  <form class="login-card" id="loginForm" novalidate>
-    <div class="login-brand">
-      <div class="brand-logo">B</div>
-      <div class="brand-text">Beboo <span>Play</span></div>
-    </div>
-    <h2 data-i18n="login_title"></h2>
-    <p class="login-sub" data-i18n="login_sub"></p>
-
-    <div class="tabs">
-      <button type="button" class="tab focusable active" data-tab="xtream" data-i18n="tab_xtream"></button>
-      <button type="button" class="tab focusable" data-tab="m3u" data-i18n="tab_m3u"></button>
-    </div>
-
-    <div class="fields" data-pane="xtream">
-      <label class="field"><span data-i18n="field_server"></span>
-        <input class="focusable" id="serverInput" type="url" data-i18n-ph="ph_server" /></label>
-      <label class="field"><span data-i18n="field_user"></span>
-        <input class="focusable" id="userInput" type="text" data-i18n-ph="ph_user" /></label>
-      <label class="field"><span data-i18n="field_pass"></span>
-        <div class="pass-wrap">
-          <input class="focusable" id="passInput" type="password" data-i18n-ph="ph_pass" />
-          <button type="button" class="eye focusable" id="eyeBtn" data-i18n="show_pass"></button>
-        </div></label>
-    </div>
-
-    <div class="fields" data-pane="m3u" hidden>
-      <label class="field"><span data-i18n="field_url"></span>
-        <input class="focusable" id="m3uInput" type="url" data-i18n-ph="ph_url" /></label>
-      <label class="field"><span data-i18n="field_name"></span>
-        <input class="focusable" id="plistName" type="text" data-i18n-ph="ph_name" /></label>
-    </div>
-
-    <label class="remember"><input type="checkbox" id="rememberChk" checked /><span class="box"></span><span data-i18n="remember"></span></label>
-
-    <button type="submit" class="btn primary full focusable" data-i18n="btn_login"></button>
-    <div class="divider"><span data-i18n="or_text"></span></div>
-    <button type="button" class="btn ghost full focusable" id="demoBtn" data-i18n="btn_demo"></button>
-    <p class="login-hint" data-i18n="login_hint"></p>
-  </form>
+ <form class="login-card" id="loginForm" novalidate>
+  <div class="login-brand"><div class="brand-logo">S</div><div class="brand-text">Stream<span>ora</span></div></div>
+  <h2 data-i18n="login_title"></h2>
+  <p class="login-sub" data-i18n="login_sub"></p>
+  <div class="tabs">
+    <button type="button" class="tab focusable active" data-tab="xtream" data-i18n="tab_xtream"></button>
+    <button type="button" class="tab focusable" data-tab="m3u" data-i18n="tab_m3u"></button>
+  </div>
+  <div class="fields" data-pane="xtream">
+    <label class="field"><span data-i18n="field_server"></span><input class="focusable" id="serverInput" type="url" data-i18n-ph="ph_server"/></label>
+    <label class="field"><span data-i18n="field_user"></span><input class="focusable" id="userInput" type="text" data-i18n-ph="ph_user"/></label>
+    <label class="field"><span data-i18n="field_pass"></span><div class="pass-wrap"><input class="focusable" id="passInput" type="password" data-i18n-ph="ph_pass"/><button type="button" class="eye focusable" id="eyeBtn" data-i18n="show_pass"></button></div></label>
+  </div>
+  <div class="fields" data-pane="m3u" hidden>
+    <label class="field"><span data-i18n="field_url"></span><input class="focusable" id="m3uInput" type="url" data-i18n-ph="ph_url"/></label>
+    <label class="field"><span data-i18n="field_name"></span><input class="focusable" id="plistName" type="text" data-i18n-ph="ph_name"/></label>
+  </div>
+  <label class="remember"><input type="checkbox" id="rememberChk" checked/><span class="box"></span><span data-i18n="remember"></span></label>
+  <div class="login-err" id="loginErr"></div>
+  <button type="submit" class="btn primary full focusable" id="loginBtn"><span class="spinner" id="loginSpin" style="display:none;width:18px;height:18px;border-width:2px"></span><span data-i18n="btn_login"></span></button>
+  <div class="divider"><span data-i18n="or_text"></span></div>
+  <button type="button" class="btn ghost full focusable" id="demoBtn" data-i18n="btn_demo"></button>
+  <p class="login-hint" data-i18n="login_hint"></p>
+ </form>
 </div>
 
-<!-- App -->
 <div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-logo">B</div>
-      <div class="brand-text">Beboo <span>Play</span></div>
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-logo">S</div><div class="brand-text">Stream<span>ora</span></div></div>
+  <nav class="nav">
+   <a href="#" class="nav-item focusable active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span class="label" data-i18n="nav_home"></span></a>
+   <a href="#" class="nav-item focusable" data-page="live"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg></span><span class="label" data-i18n="nav_live"></span></a>
+   <a href="#" class="nav-item focusable" data-page="movies"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M16 4v5"/></svg></span><span class="label" data-i18n="nav_movies"></span></a>
+   <a href="#" class="nav-item focusable" data-page="series"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/><path d="m9 12 3 3 3-3"/></svg></span><span class="label" data-i18n="nav_series"></span></a>
+   <a href="#" class="nav-item focusable" data-page="favs"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"/></svg></span><span class="label" data-i18n="nav_favs"></span></a>
+   <a href="#" class="nav-item focusable" data-page="search"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg></span><span class="label" data-i18n="nav_search"></span></a>
+   <a href="#" class="nav-item focusable" data-page="settings"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="label" data-i18n="nav_settings"></span></a>
+  </nav>
+  <div class="side-foot"><button type="button" class="btn ghost full focusable logout-btn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="label" data-i18n="logout"></span></button></div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <div class="page-title" id="pageTitle"></div>
+   <div class="top-actions">
+    <div class="chip">4K</div>
+    <button type="button" class="lang-btn focusable lang-toggle"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"/></svg></span><span data-i18n="lang_btn"></span></button>
+    <div class="clock" id="clock">00:00</div>
+    <button type="button" class="icon-btn focusable" id="topSearchBtn" title="Search"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg></span></button>
+    <button type="button" class="icon-btn focusable logout-btn" title="Logout"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span></button>
+    <div class="avatar" id="avatar">S</div>
+   </div>
+  </header>
+
+  <section class="view" id="view-home">
+   <section class="hero focusable" tabindex="0" id="heroBox">
+    <div class="hero-content">
+     <div class="badge" data-i18n="hero_badge"></div>
+     <h1 id="heroTitle"></h1>
+     <p id="heroDesc" data-i18n="hero_desc"></p>
+     <div class="hero-actions">
+      <button type="button" class="btn primary focusable" id="heroPlay">▶ <span data-i18n="btn_play"></span></button>
+      <button type="button" class="btn ghost focusable" id="heroFav">★ <span data-i18n="btn_fav"></span></button>
+     </div>
+     <div class="meta"><span data-i18n="meta_uhd"></span><span data-i18n="meta_audio"></span><span data-i18n="meta_subs"></span></div>
     </div>
-    <nav class="nav">
-      <a href="#" class="nav-item focusable active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span class="label" data-i18n="nav_home"></span></a>
-      <a href="#" class="nav-item focusable" data-page="live"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg></span><span class="label" data-i18n="nav_live"></span></a>
-      <a href="#" class="nav-item focusable" data-page="movies"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M16 4v5"/></svg></span><span class="label" data-i18n="nav_movies"></span></a>
-      <a href="#" class="nav-item focusable" data-page="series"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/><path d="m9 12 3 3 3-3"/></svg></span><span class="label" data-i18n="nav_series"></span></a>
-      <a href="#" class="nav-item focusable" data-page="favs"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"/></svg></span><span class="label" data-i18n="nav_favs"></span></a>
-      <a href="#" class="nav-item focusable" data-page="search"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg></span><span class="label" data-i18n="nav_search"></span></a>
-      <a href="#" class="nav-item focusable" data-page="settings"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h10"/><path d="M18 7h2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="label" data-i18n="nav_settings"></span></a>
-    </nav>
-    <div class="side-foot">
-      <button type="button" class="btn ghost full focusable logout-btn"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="label" data-i18n="logout"></span></button>
-    </div>
-  </aside>
+   </section>
+   <section class="row" id="rowContinue"><div class="row-head"><h2 data-i18n="row_continue"></h2></div><div class="cards" id="homeContinue"></div></section>
+   <section class="row"><div class="row-head"><h2 data-i18n="row_live"></h2></div><div class="cards" id="homeLive"></div></section>
+   <section class="row"><div class="row-head"><h2 data-i18n="row_movies"></h2></div><div class="cards" id="homeMovies"></div></section>
+   <section class="row"><div class="row-head"><h2 data-i18n="row_series"></h2></div><div class="cards" id="homeSeries"></div></section>
+  </section>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="page-title" id="pageTitle"></div>
-      <div class="top-actions">
-        <div class="chip">4K</div>
-        <button type="button" class="lang-btn focusable" id="langBtn"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9z"/></svg></span><span data-i18n="lang_btn"></span></button>
-        <div class="clock" id="clock">00:00</div>
-        <button type="button" class="icon-btn focusable logout-btn" title="Logout"><span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span></button>
-        <div class="avatar" id="avatar">B</div>
-      </div>
-    </header>
-
-    <section class="hero focusable" tabindex="0">
-      <div class="hero-content">
-        <div class="badge" data-i18n="hero_badge"></div>
-        <h1 data-i18n="hero_title"></h1>
-        <p data-i18n="hero_desc"></p>
-        <div class="hero-actions">
-          <button type="button" class="btn primary focusable">▶ <span data-i18n="btn_play"></span></button>
-          <button type="button" class="btn ghost focusable" data-i18n="btn_details"></button>
-        </div>
-        <div class="meta"><span data-i18n="meta_live"></span><span data-i18n="meta_uhd"></span><span data-i18n="meta_audio"></span><span data-i18n="meta_subs"></span></div>
-      </div>
-    </section>
-
-    <section class="row">
-      <div class="row-head"><h2 data-i18n="row_continue"></h2><span class="row-link" data-i18n="row_all"></span></div>
-      <div class="cards">
-        <article class="card focusable" tabindex="0"><div class="poster p1"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="c1_title"></strong><span data-i18n="c1_sub"></span></div><div class="progress"><i style="width:35%"></i></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p2"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="c2_title"></strong><span data-i18n="c2_sub"></span></div><div class="progress"><i style="width:68%"></i></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p3"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="c3_title"></strong><span data-i18n="c3_sub"></span></div><div class="progress"><i style="width:12%"></i></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p4"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="c4_title"></strong><span data-i18n="c4_sub"></span></div><div class="progress"><i style="width:82%"></i></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p5"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="c5_title"></strong><span data-i18n="c5_sub"></span></div><div class="progress"><i style="width:54%"></i></div></article>
-      </div>
-    </section>
-
-    <section class="row">
-      <div class="row-head"><h2 data-i18n="row_live"></h2><span class="row-link" data-i18n="row_all"></span></div>
-      <div class="cards">
-        <article class="channel focusable" tabindex="0"><div class="channel-logo c1">B1</div><div class="channel-meta"><strong data-i18n="ch1_name"></strong><span data-i18n="ch1_prog"></span><div class="epg"><i style="width:62%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
-        <article class="channel focusable" tabindex="0"><div class="channel-logo c2">BS</div><div class="channel-meta"><strong data-i18n="ch2_name"></strong><span data-i18n="ch2_prog"></span><div class="epg"><i style="width:41%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
-        <article class="channel focusable" tabindex="0"><div class="channel-logo c3">BN</div><div class="channel-meta"><strong data-i18n="ch3_name"></strong><span data-i18n="ch3_prog"></span><div class="epg"><i style="width:77%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
-        <article class="channel focusable" tabindex="0"><div class="channel-logo c4">BK</div><div class="channel-meta"><strong data-i18n="ch4_name"></strong><span data-i18n="ch4_prog"></span><div class="epg"><i style="width:29%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
-        <article class="channel focusable" tabindex="0"><div class="channel-logo c5">BC</div><div class="channel-meta"><strong data-i18n="ch5_name"></strong><span data-i18n="ch5_prog"></span><div class="epg"><i style="width:55%"></i></div></div><div class="live" data-i18n="live_now"></div></article>
-      </div>
-    </section>
-
-    <section class="row">
-      <div class="row-head"><h2 data-i18n="row_movies"></h2><span class="row-link" data-i18n="row_all"></span></div>
-      <div class="cards">
-        <article class="card focusable" tabindex="0"><div class="poster p6"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="m1_title"></strong><span data-i18n="m1_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p2"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="m2_title"></strong><span data-i18n="m2_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p3"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="m3_title"></strong><span data-i18n="m3_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p4"><span class="tag">HD</span></div><div class="card-info"><strong data-i18n="m4_title"></strong><span data-i18n="m4_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p1"><span class="tag">4K</span></div><div class="card-info"><strong data-i18n="m5_title"></strong><span data-i18n="m5_sub"></span></div></article>
-      </div>
-    </section>
-
-    <section class="row">
-      <div class="row-head"><h2 data-i18n="row_series"></h2><span class="row-link" data-i18n="row_all"></span></div>
-      <div class="cards">
-        <article class="card focusable" tabindex="0"><div class="poster p5"><span class="tag">S1</span></div><div class="card-info"><strong data-i18n="s1_title"></strong><span data-i18n="s1_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p6"><span class="tag">S2</span></div><div class="card-info"><strong data-i18n="s2_title"></strong><span data-i18n="s2_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p1"><span class="tag">S1</span></div><div class="card-info"><strong data-i18n="s3_title"></strong><span data-i18n="s3_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p3"><span class="tag">S3</span></div><div class="card-info"><strong data-i18n="s4_title"></strong><span data-i18n="s4_sub"></span></div></article>
-        <article class="card focusable" tabindex="0"><div class="poster p4"><span class="tag">S1</span></div><div class="card-info"><strong data-i18n="s5_title"></strong><span data-i18n="s5_sub"></span></div></article>
-      </div>
-    </section>
-  </main>
+  <section class="view" id="view-live" hidden><div class="live-wrap"><div class="cat-list" id="liveCats"></div><div class="channel-list" id="liveList"></div></div></section>
+  <section class="view" id="view-movies" hidden><div class="chips" id="movieChips"></div><div class="grid" id="movieGrid"></div></section>
+  <section class="view" id="view-series" hidden><div class="chips" id="seriesChips"></div><div class="grid" id="seriesGrid"></div></section>
+  <section class="view" id="view-favs" hidden><div class="grid" id="favGrid"></div></section>
+  <section class="view" id="view-search" hidden><div class="search-box"><input class="focusable" id="searchInput" type="search"/></div><div class="grid" id="searchGrid"></div></section>
+  <section class="view" id="view-settings" hidden>
+   <div class="set-card"><h3 data-i18n="k_account"></h3><div class="set-row"><span class="lbl" data-i18n="k_server"></span><strong id="accServer">—</strong></div><div class="set-row"><span class="lbl" data-i18n="k_user"></span><strong id="accUser">—</strong></div><div class="set-row"><span class="lbl" data-i18n="k_expiry"></span><strong id="accExp">—</strong></div></div>
+   <div class="set-card"><h3 data-i18n="k_theme"></h3><div class="swatches"><button class="swatch sw-aurora focusable" data-theme-set="aurora"></button><button class="swatch sw-gold focusable" data-theme-set="gold"></button><button class="swatch sw-emerald focusable" data-theme-set="emerald"></button><button class="swatch sw-sunset focusable" data-theme-set="sunset"></button></div></div>
+   <div class="set-card"><h3 data-i18n="k_lang"></h3><div class="set-row"><span class="lbl" data-i18n="k_lang"></span><button class="btn ghost small focusable lang-toggle"><span data-i18n="lang_btn"></span></button></div></div>
+   <div class="set-card"><h3 data-i18n="nav_settings"></h3>
+    <div class="set-row"><span class="lbl" data-i18n="k_clear_favs"></span><button class="btn ghost small focusable" id="btnClearFavs" data-i18n="k_clear"></button></div>
+    <div class="set-row"><span class="lbl" data-i18n="k_clear_cont"></span><button class="btn ghost small focusable" id="btnClearCont" data-i18n="k_clear"></button></div>
+    <div class="set-row"><span class="lbl" data-i18n="logout"></span><button class="btn ghost small focusable logout-btn" data-i18n="logout"></button></div>
+   </div>
+   <div class="set-card"><h3 data-i18n="k_about"></h3><p class="lbl" data-i18n="k_about_text"></p></div>
+  </section>
+ </main>
 </div>
 
-<!-- Bottom nav (mobile) -->
 <nav class="bottom-nav">
-  <button type="button" class="nav-item focusable active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span class="label" data-i18n="nav_home"></span></button>
-  <button type="button" class="nav-item focusable" data-page="live"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg></span><span class="label" data-i18n="nav_live"></span></button>
-  <button type="button" class="nav-item focusable" data-page="movies"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M16 4v5"/></svg></span><span class="label" data-i18n="nav_movies"></span></button>
-  <button type="button" class="nav-item focusable" data-page="series"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/><path d="m9 12 3 3 3-3"/></svg></span><span class="label" data-i18n="nav_series"></span></button>
-  <button type="button" class="nav-item focusable" data-page="favs"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"/></svg></span><span class="label" data-i18n="nav_favs"></span></button>
+ <button type="button" class="nav-item focusable active" data-page="home"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span><span class="label" data-i18n="nav_home"></span></button>
+ <button type="button" class="nav-item focusable" data-page="live"><span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg></span><span class="label" data-i18n="nav_live"></span></button>
+ <button type="button" class="nav-item focusable" data-page="movies"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/><path d="M16 4v5"/></svg></span><span class="label" data-i18n="nav_movies"></span></button>
+ <button type="button" class="nav-item focusable" data-page="series"><span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10"/><path d="m9 12 3 3 3-3"/></svg></span><span class="label" data-i18n="nav_series"></span></button>
+ <button type="button" class="nav-item focusable" data-page="favs"><span class="icon"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.3 1.1 6.1L12 17.8 6.4 20l1.1-6.1L3 9.6l6.2-.9L12 3z"/></svg></span><span class="label" data-i18n="nav_favs"></span></button>
 </nav>
 
-<!-- Player -->
 <div class="player" id="player" hidden>
-  <div class="player-bg"></div>
-  <div class="player-top">
-    <div class="player-title" id="playerTitle"></div>
-    <button type="button" class="close focusable" id="closePlayer">✕</button>
+ <video id="video" playsinline></video>
+ <div class="p-top"><div class="p-title"><span id="pTitle"></span><span class="p-live" id="pLive" hidden>LIVE</span></div><button type="button" class="p-close focusable" id="pClose">✕</button></div>
+ <div class="p-center"><div style="display:grid;justify-items:center;gap:6px"><div class="p-spin" id="pSpin" hidden></div><div class="p-err" id="pErr"></div><div class="p-note" id="pNote" hidden></div></div></div>
+ <div class="p-bottom">
+  <input type="range" id="seek" min="0" max="1000" value="0" class="focusable"/>
+  <div class="p-controls">
+   <div class="group">
+    <button type="button" class="btn small ghost focusable" id="pPlay">⏸</button>
+    <button type="button" class="btn small ghost focusable" id="pMute">🔊</button>
+    <button type="button" class="btn small ghost focusable" id="pFull">⛶</button>
+   </div>
+   <div class="time" id="pTime">00:00 / 00:00</div>
+   <div class="group"><button type="button" class="btn small ghost focusable" id="pClose2" data-i18n="logout_player"></button></div>
   </div>
-  <div class="player-center"><div class="play-badge">▶</div></div>
-  <div class="player-bottom">
-    <div class="player-progress"><i id="playerProgress"></i></div>
-    <div class="player-controls">
-      <div class="group">
-        <button type="button" class="btn small ghost focusable">⏸ <span data-i18n="p_pause"></span></button>
-        <button type="button" class="btn small ghost focusable">⏪ <span data-i18n="p_back"></span></button>
-        <button type="button" class="btn small ghost focusable">⏩ <span data-i18n="p_fwd"></span></button>
-      </div>
-      <div class="time" id="playerTime">00:00 / 01:20</div>
-      <div class="group">
-        <button type="button" class="btn small ghost focusable" data-i18n="p_audio"></button>
-        <button type="button" class="btn small ghost focusable" data-i18n="p_subs"></button>
-        <button type="button" class="btn small ghost focusable" data-i18n="p_quality"></button>
-      </div>
-    </div>
-  </div>
+ </div>
 </div>
 
+<div class="modal" id="seriesModal" hidden><div class="modal-card"><h3 id="smTitle"></h3><div id="smEps" style="display:grid;gap:9px"></div><button type="button" class="btn ghost focusable" id="smClose" data-i18n="btn_close"></button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================= اللغة ================= */
-const I18N = {
-  ar: {
-    tagline:"مشغل تلفزيوني احترافي", lang_btn:"EN",
-    nav_home:"الرئيسية", nav_live:"مباشر", nav_movies:"أفلام", nav_series:"مسلسلات", nav_favs:"المفضلة", nav_search:"بحث", nav_settings:"الإعدادات",
-    hero_badge:"الأكثر مشاهدة الآن", hero_title:"ليلة الأبطال",
-    hero_desc:"استمتع بتجربة مشاهدة سينمائية فاخرة مع واجهة احترافية، جودة عالية، وتنقل سهل بالريموت أو اللمس. تصميم جاهز ليكون هوية تطبيقك الخاص على التلفزيون والموبايل.",
-    btn_play:"تشغيل الآن", btn_details:"التفاصيل", meta_live:"مباشر", meta_uhd:"4K UHD", meta_audio:"صوت محيطي", meta_subs:"ترجمة",
-    row_continue:"استكمل المشاهدة", row_live:"قنوات مباشرة", row_movies:"أفلام مميزة", row_series:"مسلسلات شائعة", row_all:"عرض الكل", live_now:"مباشر",
-    ch1_name:"بيبو الأولى", ch1_prog:"البرنامج الحالي: سهرة الليلة", ch2_name:"بيبو رياضة", ch2_prog:"البرنامج الحالي: مباراة الأسبوع",
-    ch3_name:"بيبو أخبار", ch3_prog:"البرنامج الحالي: نشرة المساء", ch4_name:"بيبو كيدز", ch4_prog:"البرنامج الحالي: مغامرات كرتونية",
-    ch5_name:"بيبو سينما", ch5_prog:"البرنامج الحالي: فيلم السهرة",
-    c1_title:"رحلة الصحراء", c1_sub:"فيلم • 2026", c2_title:"أسرار المدينة", c2_sub:"مسلسل • الحلقة 4", c3_title:"قلب البحر", c3_sub:"فيلم • 2025",
-    c4_title:"السر الأخير", c4_sub:"مسلسل • الحلقة 9", c5_title:"نقطة الصفر", c5_sub:"فيلم • 2026",
-    m1_title:"ظلال الليل", m1_sub:"أكشن • 2026", m2_title:"حافة الزمن", m2_sub:"خيال علمي • 2026", m3_title:"نبض المدينة", m3_sub:"دراما • 2025",
-    m4_title:"عودة الضوء", m4_sub:"مغامرات • 2026", m5_title:"طريق النجوم", m5_sub:"سينما • 2026",
-    s1_title:"الحي الشرقي", s1_sub:"دراما • 12 حلقة", s2_title:"ملفات سرية", s2_sub:"تشويق • 10 حلقات", s3_title:"ليالي القاهرة", s3_sub:"اجتماعي • 15 حلقة",
-    s4_title:"حكاية مصرية", s4_sub:"عائلي • 20 حلقة", s5_title:"الطريق البعيد", s5_sub:"مغامرات • 8 حلقات",
-    login_title:"تسجيل الدخول", login_sub:"أدخل بيانات اشتراكك لبدء المشاهدة", tab_xtream:"حساب Xtream", tab_m3u:"رابط M3U",
-    field_server:"رابط السيرفر", field_user:"اسم المستخدم", field_pass:"كلمة المرور", field_url:"رابط القائمة M3U", field_name:"اسم القائمة (اختياري)",
-    ph_server:"http://example.com:8080", ph_user:"username", ph_pass:"••••••••", ph_url:"http://example.com/playlist.m3u", ph_name:"My Playlist",
-    remember:"تذكر بياناتي", show_pass:"إظهار", hide_pass:"إخفاء", btn_login:"تسجيل الدخول", or_text:"أو", btn_demo:"دخول تجريبي",
-    login_hint:"بياناتك تُحفظ على جهازك فقط ولا تُرسل لأي خادم.", err_fill:"من فضلك أكمل الحقول المطلوبة",
-    toast_welcome:"تم تسجيل الدخول بنجاح", toast_logout:"تم تسجيل الخروج", logout:"تسجيل الخروج",
-    p_pause:"إيقاف مؤقت", p_back:"رجوع", p_fwd:"تقديم", p_audio:"الصوت", p_subs:"الترجمة", p_quality:"الجودة", p_default:"تشغيل الآن"
-  },
-  en: {
-    tagline:"Premium TV Player", lang_btn:"ع",
-    nav_home:"Home", nav_live:"Live TV", nav_movies:"Movies", nav_series:"Series", nav_favs:"Favorites", nav_search:"Search", nav_settings:"Settings",
-    hero_badge:"Most Watched Now", hero_title:"Heroes Night",
-    hero_desc:"Enjoy a premium cinematic experience with a professional interface, top quality, and easy navigation by remote or touch. A design ready to become your own TV and mobile app identity.",
-    btn_play:"Play Now", btn_details:"Details", meta_live:"LIVE", meta_uhd:"4K UHD", meta_audio:"Surround", meta_subs:"Subtitles",
-    row_continue:"Continue Watching", row_live:"Live Channels", row_movies:"Featured Movies", row_series:"Popular Series", row_all:"View All", live_now:"LIVE",
-    ch1_name:"Beboo One", ch1_prog:"Now: Night Show", ch2_name:"Beboo Sports", ch2_prog:"Now: Match of the Week",
-    ch3_name:"Beboo News", ch3_prog:"Now: Evening News", ch4_name:"Beboo Kids", ch4_prog:"Now: Cartoon Adventures",
-    ch5_name:"Beboo Cinema", ch5_prog:"Now: Movie Night",
-    c1_title:"Desert Journey", c1_sub:"Movie • 2026", c2_title:"City Secrets", c2_sub:"Series • Episode 4", c3_title:"Heart of the Sea", c3_sub:"Movie • 2025",
-    c4_title:"The Last Secret", c4_sub:"Series • Episode 9", c5_title:"Ground Zero", c5_sub:"Movie • 2026",
-    m1_title:"Night Shadows", m1_sub:"Action • 2026", m2_title:"Edge of Time", m2_sub:"Sci-Fi • 2026", m3_title:"City Pulse", m3_sub:"Drama • 2025",
-    m4_title:"Return of Light", m4_sub:"Adventure • 2026", m5_title:"Star Path", m5_sub:"Cinema • 2026",
-    s1_title:"East District", s1_sub:"Drama • 12 Episodes", s2_title:"Classified Files", s2_sub:"Thriller • 10 Episodes", s3_title:"Cairo Nights", s3_sub:"Social • 15 Episodes",
-    s4_title:"An Egyptian Tale", s4_sub:"Family • 20 Episodes", s5_title:"The Long Road", s5_sub:"Adventure • 8 Episodes",
-    login_title:"Sign In", login_sub:"Enter your subscription details to start watching", tab_xtream:"Xtream Account", tab_m3u:"M3U Playlist",
-    field_server:"Server URL", field_user:"Username", field_pass:"Password", field_url:"M3U Playlist URL", field_name:"Playlist Name (optional)",
-    ph_server:"http://example.com:8080", ph_user:"username", ph_pass:"••••••••", ph_url:"http://example.com/playlist.m3u", ph_name:"My Playlist",
-    remember:"Remember me", show_pass:"Show", hide_pass:"Hide", btn_login:"Sign In", or_text:"OR", btn_demo:"Try Demo",
-    login_hint:"Your data is stored on your device only and never sent to any server.", err_fill:"Please complete the required fields",
-    toast_welcome:"Signed in successfully", toast_logout:"Signed out", logout:"Sign Out",
-    p_pause:"Pause", p_back:"Back", p_fwd:"Forward", p_audio:"Audio", p_subs:"Subtitles", p_quality:"Quality", p_default:"Now Playing"
-  }
-};
+/* ============ الترجمة ============ */
+const I18N={
+ar:{tagline:"شاشتك بلا حدود",lang_btn:"EN",nav_home:"الرئيسية",nav_live:"مباشر",nav_movies:"أفلام",nav_series:"مسلسلات",nav_favs:"المفضلة",nav_search:"بحث",nav_settings:"الإعدادات",
+hero_badge:"مميز الآن",hero_desc:"مشغل IPTV احترافي يقرأ اشتراكك الحقيقي (Xtream / M3U) ويعرض قنواتك وأفلامك ومسلسلاتك بواجهة سينمائية متحركة تناسب التلفزيون والموبايل.",
+btn_play:"تشغيل",btn_fav:"مفضلة",meta_uhd:"4K UHD",meta_audio:"صوت محيطي",meta_subs:"ترجمة",
+row_continue:"استكمل المشاهدة",row_live:"قنوات مباشرة",row_movies:"أفلام",row_series:"مسلسلات",
+login_title:"تسجيل الدخول",login_sub:"أدخل بيانات اشتراكك لجلب محتواك الحقيقي",tab_xtream:"حساب Xtream",tab_m3u:"رابط M3U",
+field_server:"رابط السيرفر",field_user:"اسم المستخدم",field_pass:"كلمة المرور",field_url:"رابط القائمة M3U",field_name:"اسم القائمة (اختياري)",
+ph_server:"http://host:8080",ph_user:"username",ph_pass:"••••••••",ph_url:"http://host/get.php?...",ph_name:"قائمتي",
+remember:"تذكر بياناتي",show_pass:"إظهار",hide_pass:"إخفاء",btn_login:"دخول وجلب الاشتراك",or_text:"أو",btn_demo:"دخول تجريبي",
+login_hint:"بياناتك تُستخدم للاتصال بسيرفرك فقط وتُحفظ على جهازك.",
+err_fill:"أكمل الحقول المطلوبة أولًا.",k_conn_err:"تعذر الاتصال بالسيرفر. تحقق من الرابط والبيانات، أو أن السيرفر يمنع اتصال المتصفح (CORS).",k_auth_err:"السيرفر رفض بيانات الدخول.",
+toast_welcome:"تم جلب اشتراكك بنجاح",toast_logout:"تم تسجيل الخروج",logout:"تسجيل الخروج",logout_player:"إغلاق",btn_close:"إغلاق",
+k_search_ph:"ابحث عن فيلم أو مسلسل أو قناة...",k_no_results:"لا توجد نتائج مطابقة",k_empty_favs:"لا توجد مفضلات بعد — اضغط ★ على أي عنصر",k_empty_cont:"لم تشاهد شيئًا بعد",
+k_all:"الكل",k_theme:"لون الواجهة",k_lang:"اللغة",k_clear:"مسح",k_clear_favs:"مسح المفضلة",k_clear_cont:"مسح سجل المشاهدة",
+k_about:"عن التطبيق",k_about_text:"Streamora v3.0 — مشغل IPTV احترافي (Xtream Codes / M3U) بخلفية متحركة ودعم تلفزيون وموبايل ولغتين. بياناتك على جهازك.",
+k_account:"حسابي",k_server:"السيرفر",k_user:"المستخدم",k_expiry:"تاريخ الانتهاء",k_loading:"جارِ جلب الاشتراك...",
+k_stream_err:"تعذر تشغيل البث. جرّب عنصرًا آخر أو تحقق من الاتصال.",k_demo_mode:"وضع تجريبي — لا يوجد بث حقيقي",k_ep_load:"جارِ تحميل الحلقات...",
+k_episode:"الحلقة ",k_fav_add:"أُضيف للمفضلة",k_fav_del:"أُزيل من المفضلة",k_cleared:"تم المسح",k_live_cat:"التصنيفات",
+cat_general:"عامة",cat_sports:"رياضة",cat_news:"أخبار",cat_kids:"أطفال",cat_movies:"أفلام",cat_action:"أكشن",cat_scifi:"خيال علمي",cat_drama:"دراما",cat_adv:"مغامرات",cat_cinema:"سينما",
+ch1_name:"قناة الرئيسية",ch1_prog:"سهرة الليلة",ch2_name:"قناة الرياضة",ch2_prog:"مباراة الأسبوع",ch3_name:"قناة الأخبار",ch3_prog:"نشرة المساء",ch4_name:"قناة الأطفال",ch4_prog:"مغامرات كرتونية",ch5_name:"قناة السينما",ch5_prog:"فيلم السهرة",
+m1_title:"ظلال الليل",m1_sub:"أكشن • 2026",m2_title:"حافة الزمن",m2_sub:"خيال علمي • 2026",m3_title:"نبض المدينة",m3_sub:"دراما • 2025",m4_title:"عودة الضوء",m4_sub:"مغامرات • 2026",m5_title:"طريق النجوم",m5_sub:"سينما • 2026",
+s1_title:"الحي الشرقي",s1_sub:"دراما • 12 حلقة",s2_title:"ملفات سرية",s2_sub:"تشويق • 10 حلقات",s3_title:"ليالي القاهرة",s3_sub:"اجتماعي • 15 حلقة",s4_title:"حكاية مصرية",s4_sub:"عائلي • 20 حلقة",s5_title:"الطريق البعيد",s5_sub:"مغامرات • 8 حلقات"},
+en:{tagline:"Your Screen, Unlimited",lang_btn:"ع",nav_home:"Home",nav_live:"Live TV",nav_movies:"Movies",nav_series:"Series",nav_favs:"Favorites",nav_search:"Search",nav_settings:"Settings",
+hero_badge:"Featured Now",hero_desc:"A professional IPTV player that reads your real subscription (Xtream / M3U) and presents your channels, movies and series in a cinematic animated interface for TV and mobile.",
+btn_play:"Play",btn_fav:"Favorite",meta_uhd:"4K UHD",meta_audio:"Surround",meta_subs:"Subtitles",
+row_continue:"Continue Watching",row_live:"Live Channels",row_movies:"Movies",row_series:"Series",
+login_title:"Sign In",login_sub:"Enter your subscription to fetch your real content",tab_xtream:"Xtream Account",tab_m3u:"M3U Playlist",
+field_server:"Server URL",field_user:"Username",field_pass:"Password",field_url:"M3U Playlist URL",field_name:"Playlist Name (optional)",
+ph_server:"http://host:8080",ph_user:"username",ph_pass:"••••••••",ph_url:"http://host/get.php?...",ph_name:"My Playlist",
+remember:"Remember me",show_pass:"Show",hide_pass:"Hide",btn_login:"Sign In & Fetch",or_text:"OR",btn_demo:"Try Demo",
+login_hint:"Your credentials are used only to contact your server and stay on your device.",
+err_fill:"Please complete the required fields.",k_conn_err:"Cannot reach server. Check URL/credentials, or the server blocks browser connections (CORS).",k_auth_err:"Server rejected the credentials.",
+toast_welcome:"Subscription fetched successfully",toast_logout:"Signed out",logout:"Sign Out",logout_player:"Close",btn_close:"Close",
+k_search_ph:"Search movies, series or channels...",k_no_results:"No matching results",k_empty_favs:"No favorites yet — tap ★ on any item",k_empty_cont:"Nothing watched yet",
+k_all:"All",k_theme:"Theme Color",k_lang:"Language",k_clear:"Clear",k_clear_favs:"Clear Favorites",k_clear_cont:"Clear Watch History",
+k_about:"About",k_about_text:"Streamora v3.0 — Professional IPTV player (Xtream Codes / M3U) with animated background, TV & mobile support, two languages. Your data stays on your device.",
+k_account:"My Account",k_server:"Server",k_user:"User",k_expiry:"Expiry Date",k_loading:"Fetching subscription...",
+k_stream_err:"Stream failed to play. Try another item or check connection.",k_demo_mode:"Demo mode — no real stream",k_ep_load:"Loading episodes...",
+k_episode:"Episode ",k_fav_add:"Added to favorites",k_fav_del:"Removed from favorites",k_cleared:"Cleared",k_live_cat:"Categories",
+cat_general:"General",cat_sports:"Sports",cat_news:"News",cat_kids:"Kids",cat_movies:"Movies",cat_action:"Action",cat_scifi:"Sci-Fi",cat_drama:"Drama",cat_adv:"Adventure",cat_cinema:"Cinema",
+ch1_name:"Main Channel",ch1_prog:"Night Show",ch2_name:"Sports Channel",ch2_prog:"Match of the Week",ch3_name:"News Channel",ch3_prog:"Evening News",ch4_name:"Kids Channel",ch4_prog:"Cartoon Adventures",ch5_name:"Cinema Channel",ch5_prog:"Movie Night",
+m1_title:"Night Shadows",m1_sub:"Action • 2026",m2_title:"Edge of Time",m2_sub:"Sci-Fi • 2026",m3_title:"City Pulse",m3_sub:"Drama • 2025",m4_title:"Return of Light",m4_sub:"Adventure • 2026",m5_title:"Star Path",m5_sub:"Cinema • 2026",
+s1_title:"East District",s1_sub:"Drama • 12 Eps",s2_title:"Classified Files",s2_sub:"Thriller • 10 Eps",s3_title:"Cairo Nights",s3_sub:"Social • 15 Eps",s4_title:"An Egyptian Tale",s4_sub:"Family • 20 Eps",s5_title:"The Long Road",s5_sub:"Adventure • 8 Eps"}};
+let lang=localStorage.getItem("streamora_lang")||"ar";
+const t=k=>(I18N[lang]&&I18N[lang][k])||k;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 
-let lang = localStorage.getItem("beboo_lang") || "ar";
-const t = k => (I18N[lang] && I18N[lang][k]) || k;
+/* ============ الحالة ============ */
+const state={live:[],liveCats:[],vod:[],vodCats:[],series:[],seriesCats:[],session:null,account:null,loaded:false};
+let favs=load("streamora_favs",{}), cont=load("streamora_cont",[]), featured=null;
+let liveFilter="all", movieFilter="all", seriesFilter="all", hls=null, currentItem=null, toastTimer=null;
 
-/* ================= عناصر ================= */
-const $ = s => document.querySelector(s);
-const splash=$("#splash"), loginScreen=$("#loginScreen"), loginForm=$("#loginForm"), loginCard=$(".login-card");
-const player=$("#player"), playerTitle=$("#playerTitle"), playerProgress=$("#playerProgress"), playerTime=$("#playerTime");
-const closePlayer=$("#closePlayer"), clock=$("#clock"), pageTitle=$("#pageTitle"), toastEl=$("#toast");
-const eyeBtn=$("#eyeBtn"), passInput=$("#passInput"), avatar=$("#avatar");
-let activeTab="xtream", progress=0, progressTimer=null, lastFocus=null, toastTimer=null;
+/* بيانات تجريبية */
+const DEMO={
+ live:[{id:"d_l1",type:"live",tKey:"ch1_name",sKey:"ch1_prog",cat:"general",g:1},{id:"d_l2",type:"live",tKey:"ch2_name",sKey:"ch2_prog",cat:"sports",g:2},{id:"d_l3",type:"live",tKey:"ch3_name",sKey:"ch3_prog",cat:"news",g:3},{id:"d_l4",type:"live",tKey:"ch4_name",sKey:"ch4_prog",cat:"kids",g:4},{id:"d_l5",type:"live",tKey:"ch5_name",sKey:"ch5_prog",cat:"cat_movies",g:5}],
+ liveCats:[{id:"general",k:"cat_general"},{id:"sports",k:"cat_sports"},{id:"news",k:"cat_news"},{id:"kids",k:"cat_kids"},{id:"cat_movies",k:"cat_movies"}],
+ vod:[{id:"d_m1",type:"movie",tKey:"m1_title",sKey:"m1_sub",cat:"cat_action",g:6},{id:"d_m2",type:"movie",tKey:"m2_title",sKey:"m2_sub",cat:"cat_scifi",g:2},{id:"d_m3",type:"movie",tKey:"m3_title",sKey:"m3_sub",cat:"cat_drama",g:3},{id:"d_m4",type:"movie",tKey:"m4_title",sKey:"m4_sub",cat:"cat_adv",g:4},{id:"d_m5",type:"movie",tKey:"m5_title",sKey:"m5_sub",cat:"cat_cinema",g:1}],
+ vodCats:[{id:"cat_action",k:"cat_action"},{id:"cat_scifi",k:"cat_scifi"},{id:"cat_drama",k:"cat_drama"},{id:"cat_adv",k:"cat_adv"},{id:"cat_cinema",k:"cat_cinema"}],
+ series:[{id:"d_s1",type:"series",tKey:"s1_title",sKey:"s1_sub",cat:"cat_drama",g:5},{id:"d_s2",type:"series",tKey:"s2_title",sKey:"s2_sub",cat:"cat_action",g:6},{id:"d_s3",type:"series",tKey:"s3_title",sKey:"s3_sub",cat:"cat_drama",g:1},{id:"d_s4",type:"series",tKey:"s4_title",sKey:"s4_sub",cat:"cat_general",g:3},{id:"d_s5",type:"series",tKey:"s5_title",sKey:"s5_sub",cat:"cat_adv",g:4}],
+ seriesCats:[{id:"cat_drama",k:"cat_drama"},{id:"cat_action",k:"cat_action"},{id:"cat_general",k:"cat_general"},{id:"cat_adv",k:"cat_adv"}]};
 
-document.querySelectorAll(".focusable").forEach(el=>{ if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex","0"); });
+const titleOf=i=>i.tKey?t(i.tKey):(i.title||"");
+const subOf=i=>i.sKey?t(i.sKey):(i.sub||"");
+const catLabel=c=>c.k?t(c.k):(c.name||t("k_all"));
 
-/* ================= اللغة ================= */
+/* ============ اللغة والثيم ============ */
 function applyLang(){
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
-  eyeBtn.textContent = t(passInput.type==="password" ? "show_pass" : "hide_pass");
-  const active = document.querySelector('.nav-item.active');
-  if(active) pageTitle.textContent = t("nav_"+active.dataset.page);
+ document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ $$("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+ $("#searchInput").placeholder=t("k_search_ph");
+ $("#eyeBtn").textContent=t($("#passInput").type==="password"?"show_pass":"hide_pass");
+ const a=$(".nav-item.active"); if(a)$("#pageTitle").textContent=t("nav_"+a.dataset.page);
 }
-$("#langBtn").addEventListener("click", ()=>{
-  lang = lang==="ar" ? "en" : "ar";
-  localStorage.setItem("beboo_lang", lang);
-  applyLang();
-});
+function applyTheme(th){document.documentElement.dataset.theme=th;localStorage.setItem("streamora_theme",th);
+ $$(".swatch").forEach(s=>s.classList.toggle("active",s.dataset.themeSet===th));}
+$$(".lang-toggle").forEach(b=>b.addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("streamora_lang",lang);applyLang();renderAll();}));
+$$("[data-theme-set]").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.themeSet)));
 
-/* ================= الساعة ================= */
-function updateClock(){ clock.textContent = new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"}); }
-updateClock(); setInterval(updateClock,1000);
+/* ============ أدوات ============ */
+function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
+function updateClock(){$("#clock").textContent=new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB",{hour:"2-digit",minute:"2-digit"});}
+updateClock();setInterval(updateClock,1000);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* ================= توست ================= */
-function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2200); }
-
-/* ================= تسجيل الدخول ================= */
-document.querySelectorAll(".tab").forEach(tab=>{
-  tab.addEventListener("click", ()=>{
-    activeTab = tab.dataset.tab;
-    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===tab));
-    document.querySelectorAll(".fields").forEach(p=>{ p.hidden = p.dataset.pane!==activeTab; });
-  });
-});
-eyeBtn.addEventListener("click", ()=>{
-  passInput.type = passInput.type==="password" ? "text" : "password";
-  eyeBtn.textContent = t(passInput.type==="password" ? "show_pass" : "hide_pass");
-});
-loginForm.addEventListener("submit", e=>{
-  e.preventDefault();
-  let ok=false, session={type:activeTab};
-  if(activeTab==="xtream"){
-    const s=$("#serverInput").value.trim(), u=$("#userInput").value.trim(), p=passInput.value.trim();
-    ok = !!(s&&u&&p); session={type:"xtream",server:s,user:u,pass:p};
-  } else {
-    const url=$("#m3uInput").value.trim();
-    ok = !!url; session={type:"m3u",url:url,name:$("#plistName").value.trim()};
-  }
-  if(!ok){ loginCard.classList.add("shake"); setTimeout(()=>loginCard.classList.remove("shake"),450); toast(t("err_fill")); return; }
-  if($("#rememberChk").checked) localStorage.setItem("beboo_session",JSON.stringify(session));
-  else sessionStorage.setItem("beboo_session",JSON.stringify(session));
-  enterApp(session);
-});
-$("#demoBtn").addEventListener("click", ()=>{
-  const session={type:"demo"};
-  sessionStorage.setItem("beboo_session",JSON.stringify(session));
-  enterApp(session);
-});
-function enterApp(session){
-  if(session && session.user) avatar.textContent = session.user[0].toUpperCase();
-  loginScreen.classList.add("hide");
-  toast(t("toast_welcome"));
-  setTimeout(()=>document.querySelector('.nav-item.active')?.focus(),300);
+/* ============ القوالب ============ */
+function cardHTML(i,withProg){
+ const fav=favs[i.id]?"on":"";
+ const poster=`<div class="poster g${i.g||((Math.abs(hash(i.id))%6)+1)}">${i.img?`<img loading="lazy" src="${esc(i.img)}" onerror="this.remove()" alt="">`:""}<span class="ph-letter">${esc(titleOf(i)[0]||"S")}</span><span class="tag">${i.type==="live"?t("nav_live"):i.type==="movie"?t("nav_movies"):t("nav_series")}</span><button type="button" class="fav-btn focusable ${fav}" data-fav="${esc(i.id)}" tabindex="0">${favs[i.id]?"★":"☆"}</button></div>`;
+ const prog=withProg&&i.pct?`<div class="progress"><i style="width:${Math.round(i.pct*100)}%"></i></div>`:"";
+ return `<article class="card focusable" tabindex="0" data-id="${esc(i.id)}" data-type="${i.type}">${poster}<div class="card-info"><strong>${esc(titleOf(i))}</strong><span>${esc(subOf(i))}</span></div>${prog}</article>`;
 }
-document.querySelectorAll(".logout-btn").forEach(b=>b.addEventListener("click", ()=>{
-  localStorage.removeItem("beboo_session"); sessionStorage.removeItem("beboo_session");
-  passInput.value=""; loginScreen.classList.remove("hide");
-  toast(t("toast_logout"));
-  setTimeout(()=>$("#userInput")?.focus(),300);
+function channelHTML(i){
+ const fav=favs[i.id]?"on":"";
+ return `<article class="channel focusable" tabindex="0" data-id="${esc(i.id)}" data-type="live"><div class="channel-logo">${i.img?`<img loading="lazy" src="${esc(i.img)}" onerror="this.remove()" alt="">`:esc(titleOf(i)[0]||"T")}</div><div class="channel-meta"><strong>${esc(titleOf(i))}</strong><span>${esc(subOf(i))}</span></div><button type="button" class="fav-btn focusable ${fav}" data-fav="${esc(i.id)}" tabindex="0" style="position:static">${favs[i.id]?"★":"☆"}</button><div class="live">LIVE</div></article>`;
+}
+function hash(s){let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))|0;return h}
+function emptyHTML(msg){return `<div class="empty" style="grid-column:1/-1"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg></span>${esc(msg)}</div>`;}
+function skelHTML(n){return Array.from({length:n},()=>`<div class="skel"></div>`).join("");}
+
+/* ============ العرض ============ */
+function renderHome(){
+ featured=state.vod[0]||state.series[0]||state.live[0]||null;
+ $("#heroTitle").textContent=featured?titleOf(featured):"Streamora";
+ $("#rowContinue").style.display=cont.length?"":"none";
+ $("#homeContinue").innerHTML=cont.map(c=>cardHTML({...c},true)).join("")||"";
+ $("#homeLive").innerHTML=state.live.slice(0,12).map(channelHTML).join("");
+ $("#homeMovies").innerHTML=state.vod.slice(0,12).map(m=>cardHTML(m)).join("");
+ $("#homeSeries").innerHTML=state.series.slice(0,12).map(m=>cardHTML(m)).join("");
+}
+function renderLive(){
+ const cats=[{id:"all",k:"k_all"},...state.liveCats];
+ $("#liveCats").innerHTML=cats.map(c=>`<button type="button" class="cat-btn focusable ${liveFilter===c.id?"active":""}" data-cat="${esc(c.id)}" tabindex="0">${esc(catLabel(c))}</button>`).join("");
+ const list=state.live.filter(i=>liveFilter==="all"||i.cat===liveFilter);
+ $("#liveList").innerHTML=list.length?list.map(channelHTML).join(""):emptyHTML(t("k_no_results"));
+}
+function renderChips(el,cats,cur,setter){
+ $(el).innerHTML=[{id:"all",k:"k_all"},...cats].map(c=>`<button type="button" class="cat-btn focusable ${cur===c.id?"active":""}" data-cat="${esc(c.id)}" data-setter="${setter}" tabindex="0">${esc(catLabel(c))}</button>`).join("");
+}
+function renderMovies(){renderChips("#movieChips",state.vodCats,movieFilter,"movie");
+ const list=state.vod.filter(i=>movieFilter==="all"||i.cat===movieFilter);
+ $("#movieGrid").innerHTML=list.length?list.map(m=>cardHTML(m)).join(""):emptyHTML(t("k_no_results"));}
+function renderSeries(){renderChips("#seriesChips",state.seriesCats,seriesFilter,"series");
+ const list=state.series.filter(i=>seriesFilter==="all"||i.cat===seriesFilter);
+ $("#seriesGrid").innerHTML=list.length?list.map(m=>cardHTML(m)).join(""):emptyHTML(t("k_no_results"));}
+function renderFavs(){const list=Object.values(favs);$("#favGrid").innerHTML=list.length?list.map(m=>cardHTML(m)).join(""):emptyHTML(t("k_empty_favs"));}
+function renderSearch(){const q=$("#searchInput").value.trim().toLowerCase();
+ if(!q){$("#searchGrid").innerHTML="";return;}
+ const all=[...state.live,...state.vod,...state.series];
+ const res=all.filter(i=>titleOf(i).toLowerCase().includes(q));
+ $("#searchGrid").innerHTML=res.length?res.map(m=>m.type==="live"?channelHTML(m):cardHTML(m)).join(""):emptyHTML(t("k_no_results"));}
+function renderSettings(){const a=state.account;
+ $("#accServer").textContent=a?.server||"—";$("#accUser").textContent=a?.user||"—";
+ $("#accExp").textContent=a?.exp?new Date(a.exp*1000).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB"):"—";}
+function renderAll(){renderHome();renderLive();renderMovies();renderSeries();renderFavs();renderSearch();renderSettings();}
+
+function showView(page){
+ $$(".view").forEach(v=>v.hidden=v.id!=="view-"+page);
+ $$(".nav-item").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+ $("#pageTitle").textContent=t("nav_"+page);
+ if(page==="live")renderLive(); if(page==="movies")renderMovies(); if(page==="series")renderSeries();
+ if(page==="favs")renderFavs(); if(page==="settings")renderSettings(); if(page==="search")setTimeout(()=>$("#searchInput").focus(),80);
+}
+
+/* ============ جلب حقيقي: Xtream ============ */
+function normServer(s){s=s.trim();if(!/^https?:\/\//i.test(s))s="http://"+s;return s.replace(/\/+$/,"");}
+async function fetchT(url,ms=12000){const c=new AbortController();const to=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return r;}finally{clearTimeout(to);}}
+async function loadXtream(se){
+ const S=normServer(se.server);
+ const api=a=>fetchT(`${S}/player_api.php?username=${encodeURIComponent(se.user)}&password=${encodeURIComponent(se.pass)}${a?"&action="+a:""}`).then(r=>r.json());
+ const auth=await api("");
+ if(!auth||auth.user_info?.auth!==1)throw new Error("AUTH");
+ state.account={server:S,user:se.user,exp:auth.user_info?.exp_date?+auth.user_info.exp_date:null};
+ const [lc,ls,vc,vs,sc,sr]=await Promise.all([api("get_live_categories"),api("get_live_streams"),api("get_vod_categories"),api("get_vod_streams"),api("get_series_categories"),api("get_series")]);
+ const lcM={},vcM={},scM={};
+ (lc||[]).forEach(c=>lcM[c.category_id]=c.category_name);(vc||[]).forEach(c=>vcM[c.category_id]=c.category_name);(sc||[]).forEach(c=>scM[c.category_id]=c.category_name);
+ state.liveCats=(lc||[]).map(c=>({id:String(c.category_id),name:c.category_name}));
+ state.vodCats=(vc||[]).map(c=>({id:String(c.category_id),name:c.category_name}));
+ state.seriesCats=(sc||[]).map(c=>({id:String(c.category_id),name:c.category_name}));
+ state.live=(ls||[]).map(x=>({id:"l_"+x.stream_id,type:"live",title:x.name,sub:lcM[x.category_id]||"",img:x.stream_icon,cat:String(x.category_id||""),url:`${S}/live/${encodeURIComponent(se.user)}/${encodeURIComponent(se.pass)}/${x.stream_id}.m3u8`}));
+ state.vod=(vs||[]).map(x=>({id:"m_"+x.stream_id,type:"movie",title:x.name,sub:(x.rating?"★ "+x.rating:"")+" | "+(vcM[x.category_id]||""),img:x.stream_icon,cat:String(x.category_id||""),url:`${S}/movie/${encodeURIComponent(se.user)}/${encodeURIComponent(se.pass)}/${x.stream_id}.${x.container_extension||"mp4"}`}));
+ state.series=(sr||[]).map(x=>({id:"s_"+x.series_id,type:"series",title:x.name,sub:scM[x.category_id]||"",img:x.cover,cat:String(x.category_id||""),sid:x.series_id}));
+ state.session=se;state.loaded=true;
+}
+/* ============ جلب حقيقي: M3U ============ */
+function parseM3U(text){
+ const lines=text.split(/\r?\n/);const out={live:[],vod:[],series:[],liveCats:[],vodCats:[],seriesCats:[]};
+ const cats={live:{},vod:{},series:{}};let cur=null;
+ for(const raw of lines){const line=raw.trim();if(!line)continue;
+  if(line.startsWith("#EXTINF")){
+   const logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||"";
+   const group=(line.match(/group-title="([^"]*)"/)||[])[1]||"";
+   const name=line.split(",").pop()||group||"Channel";
+   cur={name,logo,group};
+  } else if(!line.startsWith("#")&&cur){
+   const g=cur.group.toLowerCase();
+   const type=/movie|film|أفلام|سينما|cinema/.test(g)?"movie":/series|مسلسل|show/.test(g)?"series":"live";
+   const item={id:type[0]+"_"+hash(line),type,title:cur.name,sub:cur.group,img:cur.logo,cat:cur.group,url:line};
+   if(type==="live")out.live.push(item);else if(type==="movie")out.vod.push(item);else out.series.push(item);
+   if(cur.group&&!cats[type][cur.group]){cats[type][cur.group]=1;}
+   cur=null;
+  }}
+ out.liveCats=Object.keys(cats.live).map(n=>({id:n,name:n}));
+ out.vodCats=Object.keys(cats.vod).map(n=>({id:n,name:n}));
+ out.seriesCats=Object.keys(cats.series).map(n=>({id:n,name:n}));
+ return out;
+}
+async function loadM3U(se){
+ const r=await fetchT(se.url,20000);const text=await r.text();
+ if(!text.includes("#EXTINF"))throw new Error("CONN");
+ const p=parseM3U(text);
+ state.live=p.live;state.vod=p.vod;state.series=p.series;state.liveCats=p.liveCats;state.vodCats=p.vodCats;state.seriesCats=p.seriesCats;
+ state.account={server:se.url.split("?")[0],user:se.name||"M3U",exp:null};
+ state.session=se;state.loaded=true;
+}
+function useDemo(){
+ state.live=DEMO.live;state.liveCats=DEMO.liveCats;state.vod=DEMO.vod;state.vodCats=DEMO.vodCats;state.series=DEMO.series;state.seriesCats=DEMO.seriesCats;
+ state.account=null;state.session={type:"demo"};state.loaded=true;
+ if(!cont.length)cont=[{...DEMO.vod[0],pct:.35,tKey:DEMO.vod[0].tKey},{...DEMO.vod[1],pct:.68},{...DEMO.vod[2],pct:.12}];
+}
+
+/* ============ تسجيل الدخول ============ */
+let activeTab="xtream";
+$$(".tab").forEach(tb=>tb.addEventListener("click",()=>{activeTab=tb.dataset.tab;$$(".tab").forEach(x=>x.classList.toggle("active",x===tb));$$(".fields").forEach(p=>p.hidden=p.dataset.pane!==activeTab);$("#loginErr").classList.remove("show");}));
+$("#eyeBtn").addEventListener("click",()=>{const p=$("#passInput");p.type=p.type==="password"?"text":"password";$("#eyeBtn").textContent=t(p.type==="password"?"show_pass":"hide_pass");});
+$("#loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const err=$("#loginErr");err.classList.remove("show");
+ let se=null;
+ if(activeTab==="xtream"){
+   let srv=$("#serverInput").value.trim(),u=$("#userInput").value.trim(),pw=$("#passInput").value.trim();
+   try{const U=new URL(/^https?:/i.test(srv)?srv:"http://"+srv);
+     if(!u&&U.searchParams.get("username")){u=U.searchParams.get("username");pw=pw||U.searchParams.get("password")||"";srv=U.origin;}}catch(_){}
+   if(!srv||!u||!pw){err.textContent=t("err_fill");err.classList.add("show");$(".login-card").classList.add("shake");setTimeout(()=>$(".login-card").classList.remove("shake"),450);return;}
+   se={type:"xtream",server:srv,user:u,pass:pw};
+ }else{
+   const url=$("#m3uInput").value.trim();
+   if(!url){err.textContent=t("err_fill");err.classList.add("show");return;}
+   se={type:"m3u",url,name:$("#plistName").value.trim()};
+ }
+ $("#loginSpin").style.display="";$("#loginBtn").disabled=true;
+ try{
+   if(se.type==="xtream")await loadXtream(se);else await loadM3U(se);
+   if($("#rememberChk").checked)save("streamora_session",se);else sessionStorage.setItem("streamora_session",JSON.stringify(se));
+   enterApp();toast(t("toast_welcome"));
+ }catch(ex){
+   err.textContent=(ex&&ex.message==="AUTH")?t("k_auth_err"):t("k_conn_err");err.classList.add("show");
+   $(".login-card").classList.add("shake");setTimeout(()=>$(".login-card").classList.remove("shake"),450);
+ }finally{$("#loginSpin").style.display="none";$("#loginBtn").disabled=false;}
+});
+$("#demoBtn").addEventListener("click",()=>{useDemo();sessionStorage.setItem("streamora_session",JSON.stringify({type:"demo"}));enterApp();});
+function enterApp(){
+ const s=state.session;
+ if(s&&s.user)$("#avatar").textContent=s.user[0].toUpperCase();
+ loginHide();renderAll();showView("home");
+}
+function loginHide(){$("#loginScreen").classList.add("hide");}
+$$(".logout-btn").forEach(b=>b.addEventListener("click",()=>{
+ localStorage.removeItem("streamora_session");sessionStorage.removeItem("streamora_session");
+ state.live=[];state.vod=[];state.series=[];state.liveCats=[];state.vodCats=[];state.seriesCats=[];state.account=null;state.loaded=false;
+ $("#passInput").value="";$("#loginScreen").classList.remove("hide");toast(t("toast_logout"));
 }));
 
-/* ================= التنقل ================= */
-document.addEventListener("click", e=>{
-  const el = e.target.closest(".focusable");
-  if(!el) return;
-  if(!loginScreen.classList.contains("hide")){ if(!loginScreen.contains(el)) return; }
-  else if(!player.hidden){ if(!player.contains(el) || el.id==="closePlayer") return; }
-
-  if(el.classList.contains("nav-item")){
-    e.preventDefault();
-    const page = el.dataset.page;
-    document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.page===page));
-    pageTitle.textContent = t("nav_"+page);
-    return;
-  }
-  if(el.closest(".hero") && el.classList.contains("btn")){ openPlayer(t("hero_title")); return; }
-  if(el.matches(".card, .channel, .hero")){
-    openPlayer(el.querySelector("h1,strong")?.textContent || t("p_default"));
-  }
+/* ============ تنقل ============ */
+$("#topSearchBtn").addEventListener("click",()=>showView("search"));
+$("#searchInput").addEventListener("input",renderSearch);
+document.addEventListener("click",e=>{
+ const favB=e.target.closest(".fav-btn");
+ if(favB){e.stopPropagation();toggleFav(favB.dataset.fav);return;}
+ const catB=e.target.closest(".cat-btn");
+ if(catB){const st=catB.dataset.setter;
+   if(st==="movie"){movieFilter=catB.dataset.cat;renderMovies();}
+   else if(st==="series"){seriesFilter=catB.dataset.cat;renderSeries();}
+   else{liveFilter=catB.dataset.cat;renderLive();}
+   return;}
+ const nav=e.target.closest(".nav-item");
+ if(nav){e.preventDefault();showView(nav.dataset.page);return;}
+ const el=e.target.closest("[data-id]");
+ if(el&&!$("#player").hidden===false&&false){}
+ if(el&&$("#loginScreen").classList.contains("hide")){
+   const item=findItem(el.dataset.id);if(!item)return;
+   if(item.type==="series")openSeries(item);else play(item);
+ }
 });
-
-/* ================= المشغل ================= */
-function fmt(s){ const m=Math.floor(s/60), ss=Math.floor(s%60); return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0"); }
-function openPlayer(title){
-  lastFocus=document.activeElement;
-  playerTitle.textContent=title||t("p_default");
-  player.hidden=false; progress=0; playerProgress.style.width="0%";
-  clearInterval(progressTimer);
-  progressTimer=setInterval(()=>{ progress=(progress+0.65)%100; playerProgress.style.width=progress+"%"; playerTime.textContent=fmt(progress*0.8)+" / "+fmt(80); },220);
-  setTimeout(()=>closePlayer.focus(),50);
+function findItem(id){return [...state.live,...state.vod,...state.series].find(i=>i.id===id)||cont.find(c=>c.id===id)||Object.values(favs).find(f=>f.id===id);}
+function toggleFav(id){
+ const item=findItem(id);if(!item)return;
+ if(favs[id]){delete favs[id];toast(t("k_fav_del"));}else{favs[id]={...item};toast(t("k_fav_add"));}
+ save("streamora_favs",favs);renderAll();
 }
-function closePlayerOverlay(){ player.hidden=true; clearInterval(progressTimer); if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
-closePlayer.addEventListener("click", closePlayerOverlay);
+$("#heroPlay").addEventListener("click",()=>{if(featured){featured.type==="series"?openSeries(featured):play(featured);}});
+$("#heroFav").addEventListener("click",()=>{if(featured)toggleFav(featured.id);});
 
-/* ================= الكيبورد (TV) ================= */
-document.addEventListener("keydown", e=>{
-  if(e.key==="Escape" && !player.hidden){ closePlayerOverlay(); return; }
-  const active=document.activeElement;
-  if((e.key==="Enter"||e.key===" ") && active && active.matches(".card,.channel,.hero") && player.hidden && loginScreen.classList.contains("hide")){
-    e.preventDefault(); active.click();
-  }
-  const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
-  if(map[e.key]){ e.preventDefault(); moveFocus(map[e.key]); }
+/* ============ مودال المسلسل ============ */
+async function openSeries(item){
+ $("#smTitle").textContent=titleOf(item);$("#seriesModal").hidden=false;
+ $("#smEps").innerHTML=`<div class="empty"><div class="p-spin"></div>${esc(t("k_ep_load"))}</div>`;
+ let eps=[];
+ if(state.session?.type==="xtream"&&item.sid){
+   try{
+     const S=normServer(state.session.server);
+     const r=await fetchT(`${S}/player_api.php?username=${encodeURIComponent(state.session.user)}&password=${encodeURIComponent(state.session.pass)}&action=get_series_info&series_id=${item.sid}`);
+     const j=await r.json();
+     Object.entries(j.episodes||{}).forEach(([season,arr])=>{(arr||[]).forEach(ep=>eps.push({name:(t("k_episode")+(ep.episode_num||""))+" — S"+season,url:`${S}/series/${encodeURIComponent(state.session.user)}/${encodeURIComponent(state.session.pass)}/${ep.id}.${ep.container_extension||"mp4"}`}));});
+   }catch(_){}
+ }
+ if(!eps.length)eps=Array.from({length:6},(_,i)=>({name:t("k_episode")+(i+1),url:""}));
+ $("#smEps").innerHTML=eps.map((ep,i)=>`<button type="button" class="ep-btn focusable" tabindex="0" data-ep="${i}"><span>${esc(ep.name)}</span><span>▶</span></button>`).join("");
+ $$("#smEps .ep-btn").forEach(b=>b.addEventListener("click",()=>{
+   const ep=eps[+b.dataset.ep];$("#seriesModal").hidden=true;
+   play({...item,type:"episode",title:titleOf(item)+" — "+ep.name,url:ep.url});
+ }));
+}
+$("#smClose").addEventListener("click",()=>$("#seriesModal").hidden=true);
+
+/* ============ المشغل الحقيقي ============ */
+const video=$("#video");
+function fmt(s){if(!isFinite(s))s=0;const m=Math.floor(s/60),ss=Math.floor(s%60);return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");}
+function play(item){
+ currentItem=item;$("#player").hidden=false;
+ $("#pTitle").textContent=item.title?item.title:titleOf(item);
+ $("#pLive").hidden=item.type!=="live";
+ $("#seek").style.display=item.type==="live"?"none":"";
+ $("#pErr").classList.remove("show");$("#pNote").hidden=true;$("#pSpin").hidden=false;
+ if(hls){hls.destroy();hls=null;}
+ video.removeAttribute("src");video.load();
+ const url=item.url||"";
+ if(!url){video.removeAttribute("src");$("#pSpin").hidden=true;$("#pNote").hidden=false;$("#pNote").textContent=t("k_demo_mode");}
+ else if(url.includes(".m3u8")&&typeof Hls!=="undefined"&&Hls.isSupported()){
+   hls=new Hls({maxBufferLength:30});hls.loadSource(url);hls.attachMedia(video);
+   hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal){$("#pSpin").hidden=true;$("#pErr").textContent=t("k_stream_err");$("#pErr").classList.add("show");}});
+ }else{video.src=url;}
+ video.play().catch(()=>{});
+ if(item.type==="movie"||item.type==="episode")pushContinue(item);
+}
+function pushContinue(item){
+ cont=[{id:item.id,type:item.type,title:item.title,tKey:item.tKey,sKey:item.sKey,img:item.img,g:item.g,url:item.url,pct:0},...cont.filter(c=>c.id!==item.id)].slice(0,10);
+ save("streamora_cont",cont);
+}
+video.addEventListener("waiting",()=>$("#pSpin").hidden=false);
+video.addEventListener("playing",()=>{$("#pSpin").hidden=true;$("#pErr").classList.remove("show");});
+video.addEventListener("error",()=>{if(currentItem&&currentItem.url){$("#pSpin").hidden=true;$("#pErr").textContent=t("k_stream_err");$("#pErr").classList.add("show");}});
+video.addEventListener("timeupdate",()=>{if(video.duration){$("#seek").value=Math.round(video.currentTime/video.duration*1000);$("#pTime").textContent=fmt(video.currentTime)+" / "+fmt(video.duration);
+ if(currentItem&&(currentItem.type==="movie"||currentItem.type==="episode")){const c=cont.find(x=>x.id===currentItem.id);if(c){c.pct=video.currentTime/video.duration;save("streamora_cont",cont);}}}});
+$("#seek").addEventListener("input",()=>{if(video.duration)video.currentTime=$("#seek").value/1000*video.duration;});
+$("#pPlay").addEventListener("click",()=>{video.paused?video.play():video.pause();$("#pPlay").textContent=video.paused?"▶":"⏸";});
+$("#pMute").addEventListener("click",()=>{video.muted=!video.muted;$("#pMute").textContent=video.muted?"🔇":"🔊";});
+$("#pFull").addEventListener("click",()=>{document.fullscreenElement?document.exitFullscreen():$("#player").requestFullscreen?.();});
+function closePlayer(){
+ if(currentItem&&video.duration&&(currentItem.type==="movie"||currentItem.type==="episode")){const c=cont.find(x=>x.id===currentItem.id);if(c){c.pct=video.currentTime/video.duration;save("streamora_cont",cont);renderHome();}}
+ if(hls){hls.destroy();hls=null;}video.pause();video.removeAttribute("src");video.load();
+ $("#player").hidden=true;currentItem=null;
+}
+$("#pClose").addEventListener("click",closePlayer);
+$("#pClose2").addEventListener("click",closePlayer);
+
+/* ============ إعدادات إضافية ============ */
+$("#btnClearFavs").addEventListener("click",()=>{favs={};save("streamora_favs",favs);renderAll();toast(t("k_cleared"));});
+$("#btnClearCont").addEventListener("click",()=>{cont=[];save("streamora_cont",cont);renderAll();toast(t("k_cleared"));});
+
+/* ============ كيبورد التلفزيون ============ */
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){if(!$("#seriesModal").hidden){$("#seriesModal").hidden=true;return;}if(!$("#player").hidden){closePlayer();return;}}
+ const a=document.activeElement;
+ if((e.key==="Enter"||e.key===" ")&&a&&a.matches(".card,.channel,.hero")&&$("#player").hidden&&$("#loginScreen").classList.contains("hide")){e.preventDefault();a.click();}
+ const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
+ if(map[e.key]){e.preventDefault();moveFocus(map[e.key]);}
 });
-function isVisible(el){ return el.getClientRects().length>0 && getComputedStyle(el).visibility!=="hidden"; }
+function isVisible(el){return el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";}
 function getFocusables(){
-  let root;
-  if(!loginScreen.classList.contains("hide")) root=loginScreen;
-  else if(!player.hidden) root=player;
-  else root=document.body;
-  const sel = root===document.body ? ".app .focusable, .bottom-nav .focusable" : ".focusable";
-  return Array.from(root.querySelectorAll(sel)).filter(isVisible);
+ let root=document.body,sel=".focusable";
+ if(!$("#loginScreen").classList.contains("hide"))root=$("#loginScreen");
+ else if(!$("#player").hidden)root=$("#player");
+ else if(!$("#seriesModal").hidden)root=$("#seriesModal");
+ else sel=".app .focusable, .bottom-nav .focusable";
+ return Array.from(root.querySelectorAll(sel)).filter(isVisible);
 }
 function moveFocus(dir){
-  const items=getFocusables(); if(!items.length) return;
-  const current=document.activeElement;
-  if(!current||!current.classList.contains("focusable")||!items.includes(current)){ items[0].focus(); return; }
-  const r0=current.getBoundingClientRect(), cx=r0.left+r0.width/2, cy=r0.top+r0.height/2;
-  let best=null,bestScore=Infinity;
-  for(const el of items){
-    if(el===current) continue;
-    const r=el.getBoundingClientRect(); if(!r.width||!r.height) continue;
-    const x=r.left+r.width/2, y=r.top+r.height/2;
-    let valid=false,primary=0,secondary=0;
-    if(dir==="left"){valid=x<cx;primary=cx-x;secondary=Math.abs(y-cy);}
-    if(dir==="right"){valid=x>cx;primary=x-cx;secondary=Math.abs(y-cy);}
-    if(dir==="up"){valid=y<cy;primary=cy-y;secondary=Math.abs(x-cx);}
-    if(dir==="down"){valid=y>cy;primary=y-cy;secondary=Math.abs(x-cx);}
-    if(!valid) continue;
-    const score=primary+secondary*2.1;
-    if(score<bestScore){bestScore=score;best=el;}
-  }
-  if(best) best.focus();
+ const items=getFocusables();if(!items.length)return;
+ const cur=document.activeElement;
+ if(!cur||!cur.classList.contains("focusable")||!items.includes(cur)){items[0].focus();return;}
+ const r0=cur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;
+ let best=null,bs=Infinity;
+ for(const el of items){if(el===cur)continue;const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
+  const x=r.left+r.width/2,y=r.top+r.height/2;let v=false,p=0,s=0;
+  if(dir==="left"){v=x<cx;p=cx-x;s=Math.abs(y-cy);}if(dir==="right"){v=x>cx;p=x-cx;s=Math.abs(y-cy);}
+  if(dir==="up"){v=y<cy;p=cy-y;s=Math.abs(x-cx);}if(dir==="down"){v=y>cy;p=y-cy;s=Math.abs(x-cx);}
+  if(!v)continue;const sc=p+s*2.1;if(sc<bs){bs=sc;best=el;}}
+ if(best)best.focus();
 }
 
-/* ================= البداية ================= */
+/* ============ البداية ============ */
+applyTheme(localStorage.getItem("streamora_theme")||"aurora");
 applyLang();
-const saved = localStorage.getItem("beboo_session") || sessionStorage.getItem("beboo_session");
-if(saved){ loginScreen.classList.add("hide"); const s=JSON.parse(saved); if(s.user) avatar.textContent=s.user[0].toUpperCase(); }
-setTimeout(()=>{ splash.classList.add("hide"); if(loginScreen.classList.contains("hide")) document.querySelector(".nav-item.active")?.focus(); else $("#serverInput")?.focus(); },1300);
-setTimeout(()=>splash.remove(),2100);
+const savedS=localStorage.getItem("streamora_session")||sessionStorage.getItem("streamora_session");
+(async()=>{
+ if(savedS){
+   const se=JSON.parse(savedS);
+   if(se.type==="demo"){useDemo();loginHide();renderAll();showView("home");}
+   else{
+     try{
+       if(se.type==="xtream")await loadXtream(se);else await loadM3U(se);
+       loginHide();renderAll();showView("home");
+     }catch(_){/* يبقى على شاشة الدخول */}
+   }
+ }
+})();
+setTimeout(()=>{$("#splash").classList.add("hide");if($("#loginScreen").classList.contains("hide"))$(".nav-item.active")?.focus();else $("#serverInput")?.focus();},1300);
+setTimeout(()=>$("#splash").remove(),2100);
 </script>
 </body>
 </html>
